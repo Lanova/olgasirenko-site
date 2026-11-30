@@ -326,13 +326,24 @@ export function App() {
         },
       });
     } else if (target.page === 'case' && targetCase) {
-      const caseTitle = `${targetCase.item.title} · ${targetCase.group.company} · Olga Sirenko`;
+      const isPrecisionTime = targetCase.item.id === 'equinix-precision-time';
+      const isEdgeMetal = targetCase.item.id === 'equinix-edge-metal';
+      const caseTitle = isPrecisionTime
+        ? 'Equinix Precision Time Portal | UX Case Study | Olga Sirenko'
+        : isEdgeMetal
+          ? 'Equinix Edge Metal Bare Metal Prototype | UX Case Study | Olga Sirenko'
+          : `${targetCase.item.title} · ${targetCase.group.company} · Olga Sirenko`;
+      const caseDescription = isPrecisionTime
+        ? "How I turned a single status page into Equinix's self-service Precision Time portal: dashboards, device management and setup, launched in 2021."
+        : isEdgeMetal
+          ? "How a 3-week interactive prototype made a complex bare metal service feel simple and got Equinix's Edge Metal project funded."
+          : targetCase.item.summary;
       const casePath = `/work/${encodeURIComponent(targetCase.group.id)}/${encodeURIComponent(targetCase.item.id)}`;
       const caseImageUrl = resolveAbsoluteAssetUrl(targetCase.item.image?.src);
       const caseImageAlt = targetCase.item.image?.alt ?? `${targetCase.item.title} — ${targetCase.group.company} case study by Olga Sirenko`;
       updatePageMetadata({
         title: caseTitle,
-        description: targetCase.item.summary,
+        description: caseDescription,
         ogType: 'article',
         canonicalPath: casePath,
         imageUrl: caseImageUrl,

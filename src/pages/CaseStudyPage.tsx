@@ -7,6 +7,8 @@ import { useWorkAccess } from '../hooks/useWorkAccess';
 import { LockDialog } from '../components/LockDialog';
 import { Contact } from '../components/Contact';
 import { MillenniumDBCase } from '../components/cases/MillenniumDBCase';
+import { PrecisionTimeCase } from '../components/cases/PrecisionTimeCase';
+import { EdgeMetalCase } from '../components/cases/EdgeMetalCase';
 
 interface CaseStudyPageProps {
   entry: CaseStudyEntry;
@@ -190,6 +192,10 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
           </section>
         ) : item.id === 'equinix-millenniumdb' ? (
           <MillenniumDBCase />
+        ) : item.id === 'equinix-precision-time' ? (
+          <PrecisionTimeCase />
+        ) : item.id === 'equinix-edge-metal' ? (
+          <EdgeMetalCase />
         ) : (
           <div className="case-wip">
             <header className="case-page__header case-page__header--full">

@@ -30,8 +30,8 @@ Olga Sirenko designs and leads complex B2B enterprise platforms and human-in-the
 - [Admin Space Automated PII Governance (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/admin-space-auto-pii): Multi-platform privacy governance cutting setup >91% and saving $550K+ in CSE hours.
 - [Interactions & Visible Heatmaps (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/interactions-and-visible): Real-time browser overlays, heatmaps, A/B compare, and AI-suggested zones.
 - [Unified Edge Services Portal (Equinix)](https://olgasirenko.com/work/equinix/equinix-unified-edge-portal): Platform unification across Equinix cloud and edge services.
-- [Edge Metal Bare-Metal Provisioning (Equinix)](https://olgasirenko.com/work/equinix/equinix-edge-metal): 0-to-1 self-serve physical server deployment across global IBX data centers.
-- [Edge Precision Time-as-a-Service (Equinix)](https://olgasirenko.com/work/equinix/equinix-precision-time): Microsecond/nanosecond network timing dashboard for financial & trading infrastructure.
+- [Edge Metal Bare-Metal Provisioning (Equinix — Full Public Case Study)](https://olgasirenko.com/work/equinix/equinix-edge-metal): 3-week interactive bare-metal prototype organized into progressive Levels 0–2 that secured executive funding and set patterns for Equinix's shared Edge shell.
+- [Edge Precision Time-as-a-Service (Equinix — Full Public Case Study)](https://olgasirenko.com/work/equinix/equinix-precision-time): Expanded a single status page into a 7-area self-service PTP/NTP timing portal (dashboard, setup, devices, licenses, accounts, D3 map, help center), launched publicly in March 2021.
 
 ## Technical Essays
 

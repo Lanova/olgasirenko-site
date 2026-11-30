@@ -102,17 +102,17 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
   },
   {
     route: '/work/equinix/equinix-edge-metal',
-    title: 'Edge Metal Bare-Metal Provisioning · Equinix · Olga Sirenko',
+    title: 'Equinix Edge Metal Bare Metal Prototype | UX Case Study | Olga Sirenko',
     description:
-      '0-to-1 self-serve provisioning for deploying automated physical bare-metal servers and private subnets across global data centers; funded in 3 weeks from code prototypes.',
+      "How a 3-week interactive prototype made a complex bare metal service feel simple and got Equinix's Edge Metal project funded.",
     ogType: 'article',
     image: `${SITE_ORIGIN}/images/case/equinix-edge-metal-combo3.webp`,
   },
   {
     route: '/work/equinix/equinix-precision-time',
-    title: 'Edge Precision Time-as-a-Service · Equinix · Olga Sirenko',
+    title: 'Equinix Precision Time Portal | UX Case Study | Olga Sirenko',
     description:
-      '0-to-1 enterprise telemetry and setup interface for nanosecond/microsecond network timing used by financial and trading platforms.',
+      "How I turned a single status page into Equinix's self-service Precision Time portal: dashboards, device management and setup, launched in 2021.",
     ogType: 'article',
     image: `${SITE_ORIGIN}/images/case/equinix-precision-time.webp`,
   },

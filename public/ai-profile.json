@@ -181,20 +181,22 @@
     {
       "id": "equinix-edge-metal",
       "company": "Equinix",
-      "role": "Product Design Lead",
+      "role": "Product Design Lead (Sole Designer)",
       "title": "Edge Metal Bare-Metal Provisioning",
       "public": true,
       "url": "https://olgasirenko.com/work/equinix/equinix-edge-metal",
-      "summary": "0-to-1 self-serve provisioning for physical bare-metal servers across global data centers."
+      "announcementUrl": "https://newsroom.equinix.com/2020-10-06-Equinix-Unveils-Fully-Automated-and-Interconnected-Bare-Metal-Service",
+      "summary": "3-week clickable real-time bare-metal prototype organized into progressive Levels 0–2 with fleet summary cards and bulk action confirmations that secured executive funding and set patterns for Equinix's Edge shell."
     },
     {
       "id": "equinix-precision-time",
       "company": "Equinix",
-      "role": "Product Design Lead",
-      "title": "Edge Precision Time-as-a-Service",
+      "role": "Product Design Lead & UI Developer",
+      "title": "Edge Precision Time-as-a-Service (Project Chronos)",
       "public": true,
       "url": "https://olgasirenko.com/work/equinix/equinix-precision-time",
-      "summary": "0-to-1 nanosecond/microsecond network timing interface for financial and trading platforms."
+      "liveProductUrl": "https://www.equinix.com/resources/data-sheets/equinix-precision-time",
+      "summary": "Expanded a single monitoring page into a 7-area self-service PTP/NTP network timing portal (dashboard, setup, devices, licenses, accounts, D3 availability map, help center) launched publicly by Equinix in March 2021."
     }
   ],
   "advisory": [
