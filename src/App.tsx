@@ -17,19 +17,32 @@ import { FAQS, TRACKS } from './data/advisory';
 
 const SITE_ORIGIN = 'https://olgasirenko.com';
 const PORTRAIT_URL = `${SITE_ORIGIN}/images/portrait-about.jpg`;
+const PORTRAIT_ALT =
+  'Portrait of Olga Sirenko, Principal Product Designer and AI Systems Architect in the Seattle and Portland Pacific Northwest area';
 
-const SITE_TITLE = 'Olga Sirenko · Principal Product Designer & Systems Architect (Seattle, PNW)';
+const SITE_TITLE = 'Olga Sirenko · Principal Product Designer & AI Architect';
 const SITE_DESCRIPTION =
-  'Olga Sirenko is a Principal Product Designer & Systems Architect in the Seattle–Portland PNW area with 12+ years leading enterprise SaaS, AI security, and design teams.';
+  'Olga Sirenko is a Principal Product Designer & AI Systems Architect in Seattle–Portland (PNW) with 12+ yrs in enterprise SaaS, agentic UX & AI governance.';
 const ABOUT_TITLE = 'About · Olga Sirenko · Product Design Leader (Seattle, PNW)';
 const ABOUT_DESCRIPTION =
-  'Product Designer & Design Leader in the Seattle–Portland PNW area with a computer programming degree and 12+ years in enterprise SaaS, AI systems architecture, and DesignOps.';
-const ADVISORY_TITLE = 'AI UX Advisory & 48-Hour Audit · Olga Sirenko (Seattle, PNW)';
+  'Principal Product Designer & Design Leader in Seattle–Portland (PNW) with a Computer Programming degree and 12+ yrs in enterprise SaaS, AI architecture & DesignOps.';
+const ADVISORY_TITLE = 'AI UX Advisory & 48-Hour Audit · Olga Sirenko';
 const ADVISORY_DESCRIPTION =
-  'Forensic 48-hour AI architecture audits and fractional product design advisory in Seattle, PNW & globally for Seed and Series-A SaaS teams.';
-const WRITING_TITLE = 'Writing on AI Systems & Product Design · Olga Sirenko';
+  '48-hour asynchronous AI UX architecture audits ($1,500 flat) and fractional product design leadership in Seattle, PNW & globally for SaaS and AI teams.';
+const WRITING_TITLE = 'Writing on Agentic UX & AI Systems · Olga Sirenko';
 const WRITING_DESCRIPTION =
-  'Essays by Seattle–Portland Product Design Leader Olga Sirenko on agentic UX, non-deterministic state design, dual-audience UI, and enterprise SaaS.';
+  'Technical essays by Principal Product Designer Olga Sirenko on agentic UX, non-deterministic state design, dual-audience UI, and enterprise SaaS.';
+
+function resolveAbsoluteAssetUrl(relativePath?: string): string {
+  if (!relativePath) return PORTRAIT_URL;
+  if (/^https?:\/\//i.test(relativePath)) return relativePath;
+  const cleaned = relativePath.replace(/^\.\//, '').replace(/^\//, '');
+  const origin =
+    typeof window !== 'undefined' && window.location.hostname !== 'olgasirenko.com'
+      ? window.location.origin
+      : SITE_ORIGIN;
+  return `${origin}/${cleaned}`;
+}
 
 function updateMeta(attributeName: 'name' | 'property', attributeValue: string, content: string) {
   let element = document.querySelector(`meta[${attributeName}="${attributeValue}"]`) as HTMLMetaElement | null;
@@ -62,21 +75,42 @@ function updateJsonLd(schema: Record<string, unknown>) {
   script.textContent = JSON.stringify(schema);
 }
 
-function updatePageMetadata(
-  title: string,
-  description: string,
-  ogType: 'website' | 'profile' | 'article',
-  canonicalPath: string,
-  schema: Record<string, unknown>
-) {
-  document.title = title;
-  const pageUrl =
-    typeof window !== 'undefined' && window.location.hostname === 'olgasirenko.com'
-      ? `${window.location.origin}${window.location.pathname}${window.location.hash}`
-      : `${SITE_ORIGIN}${canonicalPath}`;
+interface PageMetaOptions {
+  title: string;
+  description: string;
+  ogType: 'website' | 'profile' | 'article';
+  canonicalPath: string;
+  schema: Record<string, unknown>;
+  imageUrl?: string;
+  imageAlt?: string;
+  keywords?: string;
+}
 
-  // Primary meta description
+function updatePageMetadata({
+  title,
+  description,
+  ogType,
+  canonicalPath,
+  schema,
+  imageUrl = PORTRAIT_URL,
+  imageAlt = PORTRAIT_ALT,
+  keywords,
+}: PageMetaOptions) {
+  document.title = title;
+  const baseOrigin =
+    typeof window !== 'undefined' && window.location.hostname !== 'olgasirenko.com'
+      ? window.location.origin + window.location.pathname.replace(/\/$/, '')
+      : SITE_ORIGIN;
+  const pageUrl =
+    canonicalPath === '/'
+      ? `${baseOrigin}/`
+      : `${baseOrigin}${canonicalPath}`;
+
+  // Primary meta description & keywords
   updateMeta('name', 'description', description);
+  if (keywords) {
+    updateMeta('name', 'keywords', keywords);
+  }
   updateCanonical(pageUrl);
 
   // OpenGraph social tags
@@ -84,12 +118,14 @@ function updatePageMetadata(
   updateMeta('property', 'og:description', description);
   updateMeta('property', 'og:type', ogType);
   updateMeta('property', 'og:url', pageUrl);
-  updateMeta('property', 'og:image', PORTRAIT_URL);
+  updateMeta('property', 'og:image', imageUrl);
+  updateMeta('property', 'og:image:alt', imageAlt);
 
   // Twitter / X card tags
   updateMeta('name', 'twitter:title', title);
   updateMeta('name', 'twitter:description', description);
-  updateMeta('name', 'twitter:image', PORTRAIT_URL);
+  updateMeta('name', 'twitter:image', imageUrl);
+  updateMeta('name', 'twitter:image:alt', imageAlt);
 
   // Dynamic Schema.org JSON-LD for search engines and AI agents
   updateJsonLd(schema);
@@ -101,8 +137,12 @@ const PERSON_REF = {
   name: 'Olga Sirenko',
   url: `${SITE_ORIGIN}/`,
   email: 'mailto:hello@olgasirenko.com',
-  jobTitle: 'Product Designer, Product Design Leader & AI Systems Architect',
-  sameAs: ['https://www.linkedin.com/in/olga-sirenko-840b08176/']
+  jobTitle: 'Principal Product Designer, Product Design Leader & AI Systems Architect',
+  sameAs: [
+    'https://www.linkedin.com/in/olga-sirenko-840b08176/',
+    `${SITE_ORIGIN}/llms.txt`,
+    `${SITE_ORIGIN}/ai-profile.json`,
+  ],
 };
 
 const ROUTE_RANK: Record<Route['page'], number> = {
@@ -259,107 +299,240 @@ export function App() {
 
   useEffect(() => {
     if (target.page === 'work') {
-      updatePageMetadata(SITE_TITLE, SITE_DESCRIPTION, 'website', '/', {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        url: `${SITE_ORIGIN}/`,
-        name: SITE_TITLE,
+      updatePageMetadata({
+        title: SITE_TITLE,
         description: SITE_DESCRIPTION,
-        author: PERSON_REF
+        ogType: 'website',
+        canonicalPath: '/',
+        keywords:
+          'Olga Sirenko, Principal Product Designer, AI Systems Architect, Seattle Product Designer, Enterprise SaaS UX, Agentic AI UX, Auto-PII Governance, Vividly, Quantum Metric, Equinix',
+        schema: {
+          '@context': 'https://schema.org',
+          '@type': 'CollectionPage',
+          url: `${SITE_ORIGIN}/`,
+          name: SITE_TITLE,
+          description: SITE_DESCRIPTION,
+          author: PERSON_REF,
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListElement: ALL_CASES.map((entry, idx) => ({
+              '@type': 'ListItem',
+              position: idx + 1,
+              name: `${entry.item.title} (${entry.group.company})`,
+              description: entry.item.summary,
+              url: `${SITE_ORIGIN}/work/${encodeURIComponent(entry.group.id)}/${encodeURIComponent(entry.item.id)}`,
+            })),
+          },
+        },
       });
     } else if (target.page === 'case' && targetCase) {
       const caseTitle = `${targetCase.item.title} · ${targetCase.group.company} · Olga Sirenko`;
-      const casePath = `/#/work/${encodeURIComponent(targetCase.group.id)}/${encodeURIComponent(targetCase.item.id)}`;
-      updatePageMetadata(caseTitle, targetCase.item.summary, 'article', casePath, {
-        '@context': 'https://schema.org',
-        '@type': 'CreativeWork',
-        name: targetCase.item.title,
+      const casePath = `/work/${encodeURIComponent(targetCase.group.id)}/${encodeURIComponent(targetCase.item.id)}`;
+      const caseImageUrl = resolveAbsoluteAssetUrl(targetCase.item.image?.src);
+      const caseImageAlt = targetCase.item.image?.alt ?? `${targetCase.item.title} — ${targetCase.group.company} case study by Olga Sirenko`;
+      updatePageMetadata({
+        title: caseTitle,
         description: targetCase.item.summary,
-        url: `${SITE_ORIGIN}${casePath}`,
-        author: PERSON_REF
+        ogType: 'article',
+        canonicalPath: casePath,
+        imageUrl: caseImageUrl,
+        imageAlt: caseImageAlt,
+        keywords: [
+          'Olga Sirenko',
+          targetCase.group.company,
+          targetCase.item.title,
+          ...targetCase.item.highlights,
+          'Enterprise UX Case Study',
+          'Product Design',
+        ].join(', '),
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CreativeWork',
+              name: targetCase.item.title,
+              headline: targetCase.item.title,
+              description: targetCase.item.summary,
+              keywords: targetCase.item.highlights.join(', '),
+              url: `${SITE_ORIGIN}${casePath}`,
+              image: caseImageUrl,
+              author: PERSON_REF,
+              about: {
+                '@type': 'Organization',
+                name: targetCase.group.company,
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Work', item: `${SITE_ORIGIN}/` },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: `${targetCase.group.company} · ${targetCase.item.title}`,
+                  item: `${SITE_ORIGIN}${casePath}`,
+                },
+              ],
+            },
+          ],
+        },
       });
     } else if (target.page === 'about') {
-      updatePageMetadata(ABOUT_TITLE, ABOUT_DESCRIPTION, 'profile', '/#/about', {
-        '@context': 'https://schema.org',
-        '@type': 'ProfilePage',
-        url: `${SITE_ORIGIN}/#/about`,
-        name: ABOUT_TITLE,
+      updatePageMetadata({
+        title: ABOUT_TITLE,
         description: ABOUT_DESCRIPTION,
-        mainEntity: { '@id': `${SITE_ORIGIN}/#person` }
+        ogType: 'profile',
+        canonicalPath: '/about',
+        keywords:
+          'Olga Sirenko About, Product Design Leader Seattle Portland, Computer Programming Product Designer, AI Systems Architect, DesignOps Leader',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'ProfilePage',
+              url: `${SITE_ORIGIN}/about`,
+              name: ABOUT_TITLE,
+              description: ABOUT_DESCRIPTION,
+              dateModified: '2026-11-29',
+              mainEntity: { '@id': `${SITE_ORIGIN}/#person` },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'About', item: `${SITE_ORIGIN}/about` },
+              ],
+            },
+          ],
+        },
       });
     } else if (target.page === 'advisory') {
-      updatePageMetadata(ADVISORY_TITLE, ADVISORY_DESCRIPTION, 'website', '/#/advisory', {
-        '@context': 'https://schema.org',
-        '@graph': [
-          {
-            '@type': 'ProfessionalService',
-            name: 'Olga Sirenko · AI Product Design & Architecture Advisory',
-            url: `${SITE_ORIGIN}/#/advisory`,
-            description: ADVISORY_DESCRIPTION,
-            provider: PERSON_REF,
-            areaServed: [
-              { '@type': 'Place', name: 'Seattle, WA' },
-              { '@type': 'Place', name: 'Portland, OR' },
-              { '@type': 'Place', name: 'Pacific Northwest' },
-              { '@type': 'Country', name: 'United States' }
-            ],
-            hasOfferCatalog: {
-              '@type': 'OfferCatalog',
-              name: 'Advisory Services',
-              itemListElement: TRACKS.map((track) => ({
-                '@type': 'Offer',
-                name: track.title,
-                description: `${track.sub}. ${track.points.join('; ')}`,
-                ...(track.action === 'audit' ? { price: '1500', priceCurrency: 'USD' } : {})
-              }))
-            }
-          },
-          {
-            '@type': 'FAQPage',
-            mainEntity: FAQS.map((faq) => ({
-              '@type': 'Question',
-              name: faq.q,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: faq.a
-              }
-            }))
-          }
-        ]
+      updatePageMetadata({
+        title: ADVISORY_TITLE,
+        description: ADVISORY_DESCRIPTION,
+        ogType: 'website',
+        canonicalPath: '/advisory',
+        keywords:
+          'AI UX Architecture Audit, Fractional Product Design Leader, 48-Hour AI UX Audit, Non-Deterministic State Design Advisory, Agentic AI UX Consultant Seattle',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'ProfessionalService',
+              name: 'Olga Sirenko · AI Product Design & Architecture Advisory',
+              url: `${SITE_ORIGIN}/advisory`,
+              description: ADVISORY_DESCRIPTION,
+              provider: PERSON_REF,
+              areaServed: [
+                { '@type': 'Place', name: 'Seattle, WA' },
+                { '@type': 'Place', name: 'Portland, OR' },
+                { '@type': 'Place', name: 'Pacific Northwest' },
+                { '@type': 'Country', name: 'United States' },
+              ],
+              hasOfferCatalog: {
+                '@type': 'OfferCatalog',
+                name: 'Advisory Services',
+                itemListElement: TRACKS.map((track) => ({
+                  '@type': 'Offer',
+                  name: track.title,
+                  description: `${track.sub}. ${track.points.join('; ')}`,
+                  ...(track.action === 'audit' ? { price: '1500', priceCurrency: 'USD' } : {}),
+                })),
+              },
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: FAQS.map((faq) => ({
+                '@type': 'Question',
+                name: faq.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.a,
+                },
+              })),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Advisory', item: `${SITE_ORIGIN}/advisory` },
+              ],
+            },
+          ],
+        },
       });
     } else if (target.page === 'writing') {
-      updatePageMetadata(WRITING_TITLE, WRITING_DESCRIPTION, 'website', '/#/writing', {
-        '@context': 'https://schema.org',
-        '@type': 'CollectionPage',
-        name: WRITING_TITLE,
+      updatePageMetadata({
+        title: WRITING_TITLE,
         description: WRITING_DESCRIPTION,
-        url: `${SITE_ORIGIN}/#/writing`,
-        author: PERSON_REF,
-        mainEntity: {
-          '@type': 'ItemList',
-          itemListElement: articles.map((item, idx) => ({
-            '@type': 'ListItem',
-            position: idx + 1,
-            url: `${SITE_ORIGIN}/#/writing/${encodeURIComponent(item.slug)}`,
-            name: item.title,
-            description: item.dek
-          }))
-        }
+        ogType: 'website',
+        canonicalPath: '/writing',
+        keywords:
+          'Agentic UX Essays, Dual-Audience UI, Non-Deterministic State Design, Enterprise AI UX Writing, Olga Sirenko Essays',
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'CollectionPage',
+              name: WRITING_TITLE,
+              description: WRITING_DESCRIPTION,
+              url: `${SITE_ORIGIN}/writing`,
+              author: PERSON_REF,
+              mainEntity: {
+                '@type': 'ItemList',
+                itemListElement: articles.map((item, idx) => ({
+                  '@type': 'ListItem',
+                  position: idx + 1,
+                  url: `${SITE_ORIGIN}/writing/${encodeURIComponent(item.slug)}`,
+                  name: item.title,
+                  description: item.dek,
+                })),
+              },
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Writing', item: `${SITE_ORIGIN}/writing` },
+              ],
+            },
+          ],
+        },
       });
     } else if (target.page === 'article' && targetArticle) {
       const articleTitle = `${targetArticle.title} · Olga Sirenko`;
-      const articlePath = `/#/writing/${encodeURIComponent(targetArticle.slug)}`;
-      updatePageMetadata(articleTitle, targetArticle.dek, 'article', articlePath, {
-        '@context': 'https://schema.org',
-        '@type': 'TechArticle',
-        headline: targetArticle.title,
+      const articlePath = `/writing/${encodeURIComponent(targetArticle.slug)}`;
+      updatePageMetadata({
+        title: articleTitle,
         description: targetArticle.dek,
-        keywords: targetArticle.tags.join(', '),
-        url: `${SITE_ORIGIN}${articlePath}`,
-        mainEntityOfPage: `${SITE_ORIGIN}${articlePath}`,
-        image: PORTRAIT_URL,
-        author: PERSON_REF,
-        publisher: PERSON_REF
+        ogType: 'article',
+        canonicalPath: articlePath,
+        keywords: ['Olga Sirenko', ...targetArticle.tags, 'Agentic AI UX', 'Enterprise SaaS'].join(', '),
+        schema: {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'TechArticle',
+              headline: targetArticle.title,
+              description: targetArticle.dek,
+              keywords: targetArticle.tags.join(', '),
+              url: `${SITE_ORIGIN}${articlePath}`,
+              mainEntityOfPage: `${SITE_ORIGIN}${articlePath}`,
+              image: PORTRAIT_URL,
+              author: PERSON_REF,
+              publisher: PERSON_REF,
+              inLanguage: 'en-US',
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_ORIGIN}/` },
+                { '@type': 'ListItem', position: 2, name: 'Writing', item: `${SITE_ORIGIN}/writing` },
+                { '@type': 'ListItem', position: 3, name: targetArticle.title, item: `${SITE_ORIGIN}${articlePath}` },
+              ],
+            },
+          ],
+        },
       });
     }
   }, [target.page, targetArticle, targetCase]);

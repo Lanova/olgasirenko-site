@@ -7,7 +7,7 @@ import {
   type WorkCompanyGroup,
 } from '../data/work';
 import { portfolioData } from '../data/portfolioData';
-import { hrefFor } from '../hooks/useRoute';
+import { hrefFor, navigateTo } from '../hooks/useRoute';
 import { useWorkAccess } from '../hooks/useWorkAccess';
 import { Contact } from '../components/Contact';
 import { LockDialog } from '../components/LockDialog';
@@ -85,7 +85,7 @@ export const WorkPage: React.FC = () => {
     if (!lockTarget) return;
     const { item, group } = lockTarget;
     setLockTarget(null);
-    window.location.hash = hrefFor({
+    navigateTo({
       page: 'case',
       company: group.id,
       slug: item.id,

@@ -1,36 +1,50 @@
 # Olga Sirenko
 
-> Product Designer, Product Design Leader & AI Systems Architect based in the Seattle–Portland area of the Pacific Northwest (PNW), United States. 12+ years of enterprise SaaS experience, a computer programming degree, and an international footprint across the US, Austria, and Ukraine.
+> Principal Product Designer, Product Design Leader & AI Systems Architect in the Seattle–Portland area (Pacific Northwest, USA). 12+ years leading enterprise SaaS, agentic AI UX, Auto-PII security governance, distributed cloud infrastructure, and DesignOps automation, backed by a Computer Programming degree (A.S.) and M.A. in Communication Systems.
 
-Olga Sirenko leads product design for complex enterprise SaaS platforms, agentic AI workflows, and DesignOps automation, and advises Seed and Series-A AI founders on latency, non-deterministic state design, and user retention.
+Olga Sirenko designs and leads complex B2B enterprise platforms and human-in-the-loop AI systems for Vividly, Quantum Metric, and Equinix, and advises Seed, Series-A, and enterprise software teams on AI architecture audits, non-deterministic state design, and DesignOps automation.
 
 ## Core Pages
 
-- [About & Portfolio](https://olgasirenko.com/): Overview of Olga Sirenko's product design leadership, operating principles, career timeline (Vividly, Quantum Metric, Equinix, Vienna Press Bureau), and academic foundations.
-- [AI UX Advisory & 48-Hour Architecture Audit](https://olgasirenko.com/#/advisory): Two engagement tracks—48-Hour Architecture Audit ($1,500 flat investment) and Strategic Advisory & Retainers (capped at two companies).
-- [Writing & Essays](https://olgasirenko.com/#/writing): Six technical essays on enterprise AI systems, agentic UX, accessibility/machine-readable UI, and design leadership.
-- [Complete Factual Dossier](https://olgasirenko.com/llms-full.txt): Full structured profile, career history, services, FAQs, and essay summaries for AI search agents.
+- [Work & Portfolio](https://olgasirenko.com/): 10 enterprise case studies across Vividly, Quantum Metric, and Equinix covering agentic AI workspaces, Auto-PII privacy governance, behavioral analytics, and distributed edge infrastructure.
+- [About & Leadership](https://olgasirenko.com/about): Operating principles, career timeline (Vividly, Quantum Metric, Equinix, Vienna Press Bureau), and engineering + communication education.
+- [AI UX Advisory & 48-Hour Architecture Audit](https://olgasirenko.com/advisory): 48-Hour asynchronous Architecture Audit ($1,500 flat) and fractional Strategic Advisory retainers (capped at 2 companies).
+- [Writing & Technical Essays](https://olgasirenko.com/writing): Six essays on agentic UX, dual-audience UI for AI agents and screen readers, non-deterministic state design, and DesignOps.
+- [Full Machine-Readable Dossier](https://olgasirenko.com/llms-full.txt): Complete career history, verified metrics, all 10 case studies, FAQs, and essay summaries for AI search engines and recruiting agents.
+- [Structured JSON Profile](https://olgasirenko.com/ai-profile.json): Pure JSON entity graph with skills, quantified outcomes, case studies, and contact endpoints.
 
-## Key Facts & Expertise
+## Quantified Impact & Highlights
 
-- **Location**: Seattle – Portland area, Pacific Northwest (PNW), United States (available locally and globally)
-- **Roles & Focus**: Product Designer, Product Design Leader, AI Systems Architect, Principal/Director-level Product Design, Fractional AI UX Advisor
-- **Experience**: 12+ years in enterprise SaaS, developer & data platforms, and AI workflow automation; 3+ years in advisory practice
-- **Current Leadership**: Vividly (2025–Present) — Leading product design for the AI-agent-powered Vividly Hub enterprise SaaS platform and DesignOps AI automation
-- **Prior Leadership**: Quantum Metric (2020–2025), Equinix (2019–2020), Vienna Press Bureau & Creative Direction (2012–2016)
-- **Education**: A.S. in Computer Programming (data structures, algorithms, OOP, robotics & IoT); M.A. & B.A. in Communication Systems (journalism & communication frameworks)
+- **Vividly (Lead Product Designer, 2025–Present)**: Replaced static reporting with **Vividly Hub AI Agent** (6-phase modular hub, 27 tiles, human-in-the-loop AI previews); consolidated promotion approvals from **7 → 1 page** (**5–15× faster**, 15s → 1–3s); redesigned **Bulk Data Ingestion & Editing** to **20,000-row** inline scale with REST & MCP validation semantics; shifted design team to code-first AI prototyping with custom LLM skills and ESLint governance.
+- **Quantum Metric (Staff Product Designer, 2020–2025)**: Partnered with CEO & CTO on **Felix AI (Unified Gen AI Digital Analyst)** — **80% faster root-cause analysis** (<7 min vs. 37 min), **98% user testing success**, **+40% AI feature opt-in**; architected **Admin Space Auto-PII Privacy Governance** across Web/iOS/Android — **>91% faster setup** (3 hrs → 15 min) and **$550K+ in CSE time savings**; redesigned **Interactions & Visible** heatmaps with 3-tier progressive disclosure and AI-suggested zones.
+- **Equinix (Product Design Lead, 2019–2020)**: 0-to-1 product design for **MillenniumDB Distributed Edge Database** (map-first console, stepwise prefilled cloud connection flow, UI system & CSS, marketing site, brand), **Edge Metal** bare-metal provisioning, **Edge Precision Time-as-a-Service**, and the **Unified Edge Services Portal**; code prototypes went from brief to executive funding in **3 weeks**.
+- **Vienna Press Bureau (Founder & Creative Director, 2012–2016)**: Built and directed a cross-disciplinary creative agency for European corporate launches.
 
-## Essays
+## Flagship Case Studies
 
-- [The Death of Hierarchical Navigation](https://olgasirenko.com/#/writing/death-of-hierarchical-navigation): Why AI intent shifts sitemaps from the front door to the fallback.
-- [The death of the passive dashboard](https://olgasirenko.com/#/writing/death-of-passive-dashboard): Separating machine pattern detection from human trade-off decisions.
-- [Dual-audience UI](https://olgasirenko.com/#/writing/dual-audience-ui): Designing interfaces that work equally well for AI agents and screen readers.
-- [The death of the Double Diamond](https://olgasirenko.com/#/writing/death-of-double-diamond): Why working code is the fastest learning loop when prototyping is cheap.
-- [Why chatbots fail enterprise software](https://olgasirenko.com/#/writing/chatbots-fail-enterprise): Embedding intelligence inside existing work surfaces instead of chat drawers.
-- [Designing for non-deterministic states](https://olgasirenko.com/#/writing/non-deterministic-state-design): Keeping AI products dependable when the underlying model output varies.
+- [MillenniumDB Distributed Edge Database (Equinix — Full Public Case Study)](https://olgasirenko.com/work/equinix/equinix-millenniumdb): Geography-first console, stepwise prefilled network connection wizard, interactive architecture, Equinix UI style guide & CSS, marketing site, and brand.
+- [Vividly Hub AI Agent (Vividly)](https://olgasirenko.com/work/vividly/vividly-hub-ai-agents): 6-phase modular workspace with embedded HITL AI agent and shared metric catalog.
+- [Promotion Lifecycle Consolidation (Vividly)](https://olgasirenko.com/work/vividly/promotion-lifecycle-consolidation): Unified 7 legacy approval pages into 1 derived-state timeline (5–15× faster approvals).
+- [Bulk Data Ingestion & Editing (Vividly)](https://olgasirenko.com/work/vividly/bulk-data-ingestion-diff-engine): 20,000-row inline editing grid with per-cell REST & MCP validation.
+- [Unified Gen AI Digital Analyst / Felix AI (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/unified-genai-digital-analyst): Cross-platform agentic analytics cutting root-cause time by 80% with 98% usability success.
+- [Admin Space Automated PII Governance (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/admin-space-auto-pii): Multi-platform privacy governance cutting setup >91% and saving $550K+ in CSE hours.
+- [Interactions & Visible Heatmaps (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/interactions-and-visible): Real-time browser overlays, heatmaps, A/B compare, and AI-suggested zones.
+- [Unified Edge Services Portal (Equinix)](https://olgasirenko.com/work/equinix/equinix-unified-edge-portal): Platform unification across Equinix cloud and edge services.
+- [Edge Metal Bare-Metal Provisioning (Equinix)](https://olgasirenko.com/work/equinix/equinix-edge-metal): 0-to-1 self-serve physical server deployment across global IBX data centers.
+- [Edge Precision Time-as-a-Service (Equinix)](https://olgasirenko.com/work/equinix/equinix-precision-time): Microsecond/nanosecond network timing dashboard for financial & trading infrastructure.
 
-## Contact
+## Technical Essays
 
-- Email: hello@olgasirenko.com
-- LinkedIn: https://www.linkedin.com/in/olga-sirenko-840b08176/
-- Website: https://olgasirenko.com/
+- [The Death of Hierarchical Navigation](https://olgasirenko.com/writing/death-of-hierarchical-navigation): Why AI intent turns enterprise sitemaps from the front door into the fallback.
+- [The death of the passive dashboard](https://olgasirenko.com/writing/death-of-passive-dashboard): Separating machine pattern detection from human trade-off decisions.
+- [Dual-audience UI](https://olgasirenko.com/writing/dual-audience-ui): Why interfaces built for AI agents and screen readers share the exact same semantic foundations.
+- [The death of the Double Diamond](https://olgasirenko.com/writing/death-of-double-diamond): Why working code is the fastest learning loop when prototyping is cheap.
+- [Why chatbots fail enterprise software](https://olgasirenko.com/writing/chatbots-fail-enterprise): Embedding intelligence directly into dense work surfaces instead of chat drawers.
+- [Designing for non-deterministic states](https://olgasirenko.com/writing/non-deterministic-state-design): Keeping AI products dependable when model outputs vary.
+
+## Contact & Availability
+
+- **Location**: Seattle – Portland area, Pacific Northwest (PNW), United States (available locally in WA/OR and remotely worldwide)
+- **Email**: hello@olgasirenko.com
+- **LinkedIn**: https://www.linkedin.com/in/olga-sirenko-840b08176/
+- **Website**: https://olgasirenko.com/

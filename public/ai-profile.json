@@ -1,0 +1,267 @@
+{
+  "$schema": "https://schema.org",
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-11-29",
+  "entity": {
+    "type": "Person",
+    "name": "Olga Sirenko",
+    "titles": [
+      "Principal Product Designer",
+      "Product Design Leader",
+      "Staff Product Designer",
+      "AI Systems Architect",
+      "Fractional AI UX Advisor"
+    ],
+    "summary": "Principal Product Designer, Product Design Leader, and AI Systems Architect in the Seattle–Portland Pacific Northwest area with 12+ years in enterprise SaaS, agentic AI UX, Auto-PII privacy governance, distributed cloud infrastructure, and code-first DesignOps.",
+    "yearsExperience": 12,
+    "advisoryYears": 3,
+    "location": {
+      "region": "Seattle – Portland area, Pacific Northwest (PNW)",
+      "states": ["WA", "OR"],
+      "country": "US",
+      "remoteAvailable": true,
+      "internationalFootprint": ["United States", "Austria", "Ukraine"]
+    },
+    "contact": {
+      "email": "hello@olgasirenko.com",
+      "website": "https://olgasirenko.com/",
+      "linkedin": "https://www.linkedin.com/in/olga-sirenko-840b08176/",
+      "advisoryUrl": "https://olgasirenko.com/advisory",
+      "llmsTxt": "https://olgasirenko.com/llms.txt",
+      "llmsFullTxt": "https://olgasirenko.com/llms-full.txt"
+    },
+    "education": [
+      {
+        "degree": "A.S. in Computer Programming",
+        "focus": ["Systems", "Data Structures", "Algorithms", "Object-Oriented Programming", "Robotics & IoT"]
+      },
+      {
+        "degree": "M.A. & B.A. in Communication Systems & Journalism",
+        "focus": ["Information Architecture", "Communication Frameworks", "Editorial Systems"]
+      }
+    ],
+    "specialties": [
+      "Agentic AI UX Architecture",
+      "Human-in-the-Loop (HITL) Controls",
+      "Non-Deterministic State Design",
+      "Enterprise B2B SaaS Product Design",
+      "Automated PII & Privacy Governance",
+      "Data-Heavy Analytics & Telemetry Visualization",
+      "0-to-1 Distributed Cloud & Edge Infrastructure UX",
+      "Dual-Audience UI (AI Agents + Accessibility)",
+      "Code-First Prototyping & AI-Native DesignOps",
+      "REST & MCP API Validation Semantics"
+    ]
+  },
+  "quantifiedOutcomes": [
+    {
+      "company": "Quantum Metric",
+      "project": "Unified Gen AI Digital Analyst (Felix AI)",
+      "metrics": [
+        "80% faster root-cause analysis (<7 min vs. 37 min)",
+        "98% user testing success",
+        "+40% AI feature opt-in"
+      ]
+    },
+    {
+      "company": "Quantum Metric",
+      "project": "Admin Space: Automated PII Governance",
+      "metrics": [
+        ">91% faster setup (3 hours to 15 minutes)",
+        "$550K+ in Customer Success Engineer time savings",
+        "Multi-platform Web, iOS, and Android governance"
+      ]
+    },
+    {
+      "company": "Vividly",
+      "project": "Promotion Lifecycle Consolidation",
+      "metrics": [
+        "7 legacy approval pages consolidated into 1 unified workspace",
+        "5–15x faster approval actions (~15s to 1–3s)"
+      ]
+    },
+    {
+      "company": "Vividly",
+      "project": "Bulk Data Ingestion & Editing",
+      "metrics": [
+        "20,000-row inline editing & diff engine scale",
+        "Per-cell REST and MCP API validation semantics"
+      ]
+    },
+    {
+      "company": "Vividly",
+      "project": "Vividly Hub AI Agent",
+      "metrics": [
+        "6-phase modular hub (27 tiles, 5 personal tabs)",
+        "Human-in-the-loop action previews from a shared metric catalog"
+      ]
+    },
+    {
+      "company": "Equinix",
+      "project": "0-to-1 Edge Infrastructure & MillenniumDB",
+      "metrics": [
+        "Code prototypes from brief to executive funding in 3 weeks",
+        "Shipped MillenniumDB Beta console, stepwise prefilled cloud connection wizard, CSS style guide, marketing site, and brand"
+      ]
+    }
+  ],
+  "caseStudies": [
+    {
+      "id": "equinix-millenniumdb",
+      "company": "Equinix",
+      "role": "Product Design Lead",
+      "title": "MillenniumDB Distributed Edge Database",
+      "public": true,
+      "url": "https://olgasirenko.com/work/equinix/equinix-millenniumdb",
+      "summary": "Geography-first distributed SQL/NoSQL edge database console, stepwise prefilled network connection wizard, Equinix UI style guide & CSS, responsive marketing site, and Beta brand."
+    },
+    {
+      "id": "vividly-hub-ai-agents",
+      "company": "Vividly",
+      "role": "Lead Product Designer",
+      "title": "Vividly Hub AI Agent",
+      "public": false,
+      "url": "https://olgasirenko.com/work/vividly/vividly-hub-ai-agents",
+      "summary": "6-phase modular enterprise hub with embedded HITL AI agent computing answers from a shared metric catalog."
+    },
+    {
+      "id": "promotion-lifecycle-consolidation",
+      "company": "Vividly",
+      "role": "Lead Product Designer",
+      "title": "Promotion Lifecycle Consolidation",
+      "public": false,
+      "url": "https://olgasirenko.com/work/vividly/promotion-lifecycle-consolidation",
+      "summary": "Unified 7 status pages into 1 derived-state timeline, cutting approval time 5–15x."
+    },
+    {
+      "id": "bulk-data-ingestion-diff-engine",
+      "company": "Vividly",
+      "role": "Lead Product Designer",
+      "title": "Bulk Data Ingestion & Editing",
+      "public": false,
+      "url": "https://olgasirenko.com/work/vividly/bulk-data-ingestion-diff-engine",
+      "summary": "20,000-row inline editing grid eliminating silent data loss with REST & MCP validation."
+    },
+    {
+      "id": "unified-genai-digital-analyst",
+      "company": "Quantum Metric",
+      "role": "Staff Product Designer",
+      "title": "Unified Gen AI Digital Analyst & Agentic Ecosystem (Felix AI)",
+      "public": false,
+      "url": "https://olgasirenko.com/work/quantum-metric/unified-genai-digital-analyst",
+      "summary": "Cross-platform generative AI digital analyst achieving 80% faster root-cause analysis, 98% usability success, and +40% opt-in."
+    },
+    {
+      "id": "admin-space-auto-pii",
+      "company": "Quantum Metric",
+      "role": "Staff Product Designer",
+      "title": "Admin Space: Automated PII Governance & Multi-Platform Privacy Controls",
+      "public": false,
+      "url": "https://olgasirenko.com/work/quantum-metric/admin-space-auto-pii",
+      "summary": "Multi-platform AI privacy governance cutting setup >91% and saving $550K+ in CSE time."
+    },
+    {
+      "id": "interactions-and-visible",
+      "company": "Quantum Metric",
+      "role": "Staff Product Designer",
+      "title": "Interactions & Visible: In-Context Behavioral Analytics",
+      "public": true,
+      "url": "https://olgasirenko.com/work/quantum-metric/interactions-and-visible",
+      "summary": "Real-time browser overlays, heatmaps, A/B variant comparison, and 3-tier progressive disclosure with AI-suggested zones."
+    },
+    {
+      "id": "equinix-unified-edge-portal",
+      "company": "Equinix",
+      "role": "Product Design Lead",
+      "title": "Unified Edge Services Portal",
+      "public": true,
+      "url": "https://olgasirenko.com/work/equinix/equinix-unified-edge-portal",
+      "summary": "Consolidated Equinix cloud and edge infrastructure products into one unified developer portal."
+    },
+    {
+      "id": "equinix-edge-metal",
+      "company": "Equinix",
+      "role": "Product Design Lead",
+      "title": "Edge Metal Bare-Metal Provisioning",
+      "public": true,
+      "url": "https://olgasirenko.com/work/equinix/equinix-edge-metal",
+      "summary": "0-to-1 self-serve provisioning for physical bare-metal servers across global data centers."
+    },
+    {
+      "id": "equinix-precision-time",
+      "company": "Equinix",
+      "role": "Product Design Lead",
+      "title": "Edge Precision Time-as-a-Service",
+      "public": true,
+      "url": "https://olgasirenko.com/work/equinix/equinix-precision-time",
+      "summary": "0-to-1 nanosecond/microsecond network timing interface for financial and trading platforms."
+    }
+  ],
+  "advisory": [
+    {
+      "name": "48-Hour Architecture Audit",
+      "priceUsd": 1500,
+      "pricingModel": "flat",
+      "turnaround": "48 hours",
+      "format": "100% asynchronous, mutual NDA upfront",
+      "deliverables": [
+        "25-minute forensic video teardown",
+        "Sprint-ready priority matrix",
+        "Production-ready state architecture specs (streaming, optimistic UI, HITL gates, error recovery, audit trails)"
+      ]
+    },
+    {
+      "name": "Strategic Advisory & Fractional Leadership Retainer",
+      "capacity": "Capped at 2 companies simultaneously",
+      "deliverables": [
+        "Bi-weekly executive strategy syncs",
+        "Direct PRD, state schema, and UX architecture reviews",
+        "DesignOps AI automation and team retooling"
+      ]
+    }
+  ],
+  "essays": [
+    {
+      "slug": "death-of-hierarchical-navigation",
+      "title": "The Death of Hierarchical Navigation",
+      "date": "2026-10",
+      "url": "https://olgasirenko.com/writing/death-of-hierarchical-navigation",
+      "tags": ["Navigation", "Agentic UX"]
+    },
+    {
+      "slug": "death-of-passive-dashboard",
+      "title": "The death of the passive dashboard",
+      "date": "2026-09",
+      "url": "https://olgasirenko.com/writing/death-of-passive-dashboard",
+      "tags": ["Analytics", "AI & Automation"]
+    },
+    {
+      "slug": "dual-audience-ui",
+      "title": "Dual-audience UI",
+      "date": "2026-08",
+      "url": "https://olgasirenko.com/writing/dual-audience-ui",
+      "tags": ["Accessibility", "Agents"]
+    },
+    {
+      "slug": "death-of-double-diamond",
+      "title": "The death of the Double Diamond",
+      "date": "2026-07",
+      "url": "https://olgasirenko.com/writing/death-of-double-diamond",
+      "tags": ["Design Leadership"]
+    },
+    {
+      "slug": "chatbots-fail-enterprise",
+      "title": "Why chatbots fail enterprise software",
+      "date": "2026-06",
+      "url": "https://olgasirenko.com/writing/chatbots-fail-enterprise",
+      "tags": ["AI & Automation", "Enterprise SaaS"]
+    },
+    {
+      "slug": "non-deterministic-state-design",
+      "title": "Designing for non-deterministic states",
+      "date": "2026-05",
+      "url": "https://olgasirenko.com/writing/non-deterministic-state-design",
+      "tags": ["State Design", "AI Systems"]
+    }
+  ]
+}

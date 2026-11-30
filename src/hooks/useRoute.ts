@@ -8,15 +8,13 @@ export type Route =
   | { page: 'writing' }
   | { page: 'article'; slug: string };
 
-/**
- * Hash routes (#/, #/work/<company>/<slug>, #/about, #/advisory, #/writing, #/writing/<slug>)
- * so the site works on any static host, including GitHub Pages subpaths, without server rewrites.
- * Also checks window.location.pathname on initial load.
- */
-function parsePathRoute(): Route | null {
-  if (typeof window === 'undefined') return null;
-  const path = window.location.pathname.replace(/\/$/, '');
-  const workCompanyMatch = path.match(/\/work\/([^/]+)\/([^/]+)$/);
+const NAV_EVENT = 'os-site:navigate';
+
+function parsePath(rawPath: string): Route | null {
+  const path = rawPath.replace(/\/+$/, '') || '/';
+  if (path === '/') return { page: 'work' };
+
+  const workCompanyMatch = path.match(/^\/work\/([^/]+)\/([^/]+)$/);
   if (workCompanyMatch) {
     return {
       page: 'case',
@@ -24,71 +22,138 @@ function parsePathRoute(): Route | null {
       slug: decodeURIComponent(workCompanyMatch[2]),
     };
   }
-  const workMatch = path.match(/\/work\/([^/]+)$/);
+
+  const workMatch = path.match(/^\/work\/([^/]+)$/);
   if (workMatch) {
     return { page: 'case', slug: decodeURIComponent(workMatch[1]) };
   }
-  if (path.endsWith('/about')) return { page: 'about' };
-  if (path.endsWith('/advisory')) return { page: 'advisory' };
-  const writingMatch = path.match(/\/writing(?:\/([^/]+))?$/);
+
+  if (path === '/about') return { page: 'about' };
+  if (path === '/advisory') return { page: 'advisory' };
+
+  const writingMatch = path.match(/^\/writing(?:\/([^/]+))?$/);
   if (writingMatch) {
     return writingMatch[1]
       ? { page: 'article', slug: decodeURIComponent(writingMatch[1]) }
       : { page: 'writing' };
   }
+
   return null;
 }
 
-function parse(hash: string): Route | null {
-  if (hash === '' || hash === '#') {
-    return parsePathRoute() ?? { page: 'work' };
-  }
-  if (!hash.startsWith('#/')) {
-    return parsePathRoute();
-  }
-  const parts = hash.slice(2).split('/').filter(Boolean);
-  if (parts[0] === 'work') {
-    if (parts[1] && parts[2]) {
-      return {
-        page: 'case',
-        company: decodeURIComponent(parts[1]),
-        slug: decodeURIComponent(parts[2]),
-      };
-    }
-    return parts[1] ? { page: 'case', slug: decodeURIComponent(parts[1]) } : { page: 'work' };
-  }
-  if (parts[0] === 'about') return { page: 'about' };
-  if (parts[0] === 'advisory') return { page: 'advisory' };
-  if (parts[0] === 'writing') return parts[1] ? { page: 'article', slug: decodeURIComponent(parts[1]) } : { page: 'writing' };
-  return { page: 'work' };
+function parseLegacyHash(hash: string): Route | null {
+  if (!hash.startsWith('#/')) return null;
+  return parsePath(hash.slice(1));
+}
+
+function parseCurrentLocation(): Route {
+  if (typeof window === 'undefined') return { page: 'work' };
+  const fromHash = parseLegacyHash(window.location.hash);
+  if (fromHash) return fromHash;
+  return parsePath(window.location.pathname) ?? { page: 'work' };
 }
 
 export const hrefFor = (route: Route): string =>
   route.page === 'work'
-    ? '#/'
+    ? '/'
     : route.page === 'case'
     ? route.company
-      ? `#/work/${encodeURIComponent(route.company)}/${encodeURIComponent(route.slug)}`
-      : `#/work/${encodeURIComponent(route.slug)}`
+      ? `/work/${encodeURIComponent(route.company)}/${encodeURIComponent(route.slug)}`
+      : `/work/${encodeURIComponent(route.slug)}`
     : route.page === 'about'
-    ? '#/about'
+    ? '/about'
     : route.page === 'advisory'
-    ? '#/advisory'
+    ? '/advisory'
     : route.page === 'writing'
-    ? '#/writing'
-    : `#/writing/${encodeURIComponent(route.slug)}`;
+    ? '/writing'
+    : `/writing/${encodeURIComponent(route.slug)}`;
+
+export function navigateTo(route: Route, options?: { replace?: boolean }): void {
+  if (typeof window === 'undefined') return;
+  const nextUrl = hrefFor(route);
+  const currentUrl = window.location.pathname + window.location.search + window.location.hash;
+  if (currentUrl !== nextUrl) {
+    if (options?.replace) {
+      window.history.replaceState({}, '', nextUrl);
+    } else {
+      window.history.pushState({}, '', nextUrl);
+    }
+  }
+  window.dispatchEvent(new Event(NAV_EVENT));
+}
 
 export function useRoute(): Route {
-  const [route, setRoute] = useState<Route>(() => parse(window.location.hash) ?? { page: 'work' });
+  const [route, setRoute] = useState<Route>(() => parseCurrentLocation());
 
   useEffect(() => {
-    const onHash = () => {
-      const next = parse(window.location.hash);
-      if (!next) return;
-      setRoute(next);
+    // Seamlessly upgrade any legacy #/... links to clean canonical path URLs.
+    const legacy = parseLegacyHash(window.location.hash);
+    if (legacy) {
+      window.history.replaceState({}, '', hrefFor(legacy));
+      setRoute(legacy);
+    }
+
+    const sync = () => {
+      const fromHash = parseLegacyHash(window.location.hash);
+      if (fromHash) {
+        window.history.replaceState({}, '', hrefFor(fromHash));
+        setRoute(fromHash);
+        return;
+      }
+      setRoute(parsePath(window.location.pathname) ?? { page: 'work' });
     };
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+
+    const onDocumentClick = (e: MouseEvent) => {
+      if (
+        e.defaultPrevented ||
+        e.button !== 0 ||
+        e.metaKey ||
+        e.ctrlKey ||
+        e.shiftKey ||
+        e.altKey
+      ) {
+        return;
+      }
+      const target = e.target as HTMLElement | null;
+      const anchor = target?.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+      if (anchor.target && anchor.target !== '_self') return;
+      if (anchor.hasAttribute('download')) return;
+
+      const rawHref = anchor.getAttribute('href');
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
+        return;
+      }
+
+      let parsedUrl: URL;
+      try {
+        parsedUrl = new URL(anchor.href, window.location.origin);
+      } catch {
+        return;
+      }
+      if (parsedUrl.origin !== window.location.origin) return;
+
+      // Ignore direct static file downloads (PDF, XML, TXT, JSON, images)
+      if (/\.(pdf|xml|txt|json|png|jpe?g|webp|svg)$/i.test(parsedUrl.pathname)) return;
+
+      const matched = parsePath(parsedUrl.pathname);
+      if (!matched) return;
+
+      e.preventDefault();
+      navigateTo(matched);
+    };
+
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    window.addEventListener(NAV_EVENT, sync);
+    document.addEventListener('click', onDocumentClick);
+
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener(NAV_EVENT, sync);
+      document.removeEventListener('click', onDocumentClick);
+    };
   }, []);
 
   return route;

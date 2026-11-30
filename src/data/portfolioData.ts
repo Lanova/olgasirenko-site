@@ -10,7 +10,7 @@ export const portfolioData: PortfolioData = {
   },
   lede: 'Based in the Seattle–Portland area of the Pacific Northwest (PNW), I am a hands-on Product Designer and Design Leader with a computer programming degree, 12+ years of enterprise SaaS experience, and an international footprint across three countries (US, Austria, Ukraine). I help engineering-led businesses solve hard technical problems: scaling product design organizations, aligning distributed squads, and turning non-deterministic AI into reliable, automated workflows that drive adoption and revenue.',
   portrait: {
-    src: './images/portrait-about.jpg',
+    src: '/images/portrait-about.jpg',
     alt: 'Portrait of Olga Sirenko, Product Designer and AI Systems Architect in the Seattle and Portland Pacific Northwest area',
     width: 900,
     height: 900

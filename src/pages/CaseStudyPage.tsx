@@ -1,11 +1,12 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { ALL_CASES, type CaseStudyEntry } from '../data/work';
 import { portfolioData } from '../data/portfolioData';
-import { hrefFor } from '../hooks/useRoute';
+import { hrefFor, navigateTo } from '../hooks/useRoute';
 import { useWorkAccess } from '../hooks/useWorkAccess';
 import { LockDialog } from '../components/LockDialog';
 import { Contact } from '../components/Contact';
-import underConstructionImg from '../assets/images/case_under_construction_1795808898651.jpg';
+import { MillenniumDBCase } from '../components/cases/MillenniumDBCase';
 
 interface CaseStudyPageProps {
   entry: CaseStudyEntry;
@@ -53,9 +54,23 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
 
   const [navLockTarget, setNavLockTarget] = useState<CaseStudyEntry | null>(null);
   const openerRef = useRef<HTMLElement | null>(null);
+  const [heroZoomOpen, setHeroZoomOpen] = useState(false);
 
   const prev = ALL_CASES[(index - 1 + ALL_CASES.length) % ALL_CASES.length];
   const next = ALL_CASES[(index + 1) % ALL_CASES.length];
+
+  useEffect(() => {
+    setHeroZoomOpen(false);
+  }, [item.id]);
+
+  useEffect(() => {
+    if (!heroZoomOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setHeroZoomOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [heroZoomOpen]);
 
   const handleInlineUnlock = (e: React.FormEvent) => {
     e.preventDefault();
@@ -88,7 +103,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
     if (!navLockTarget) return;
     const target = navLockTarget;
     setNavLockTarget(null);
-    window.location.hash = hrefFor({
+    navigateTo({
       page: 'case',
       company: target.group.id,
       slug: target.item.id,
@@ -173,9 +188,11 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
               </p>
             </div>
           </section>
+        ) : item.id === 'equinix-millenniumdb' ? (
+          <MillenniumDBCase />
         ) : (
-          <>
-            <header className="case-page__header">
+          <div className="case-wip">
+            <header className="case-page__header case-page__header--full">
               <span className="work-group__role">
                 {group.company} · {group.role}
                 {item.locked ? ' · Confidential' : ''}
@@ -183,7 +200,7 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
               <h1 id="case-page-title" className="case-page__title">
                 {item.title}
               </h1>
-              <p className="case-page__dek">{item.summary}</p>
+              <p className="case-page__dek case-page__dek--full">{item.summary}</p>
               <div className="case-card__pills" aria-label="Case study highlights">
                 {item.highlights.map((highlight) => (
                   <span key={highlight} className="case-card__pill">
@@ -193,40 +210,83 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
               </div>
             </header>
 
-            <section className="case-coming-soon" aria-labelledby="coming-soon-heading">
-              <div className="case-coming-soon__media">
-                <img
-                  src={underConstructionImg}
-                  alt="Editorial illustration of a calico cat wearing a hard hat and glasses using a miniature crane to hoist a glowing UI button into place over wireframe sketches"
-                  className="case-coming-soon__img"
-                />
-              </div>
+            {/* Real Product Visual Showcase */}
+            {item.image && (
+              <figure className="case-wip__hero">
+                <button
+                  type="button"
+                  className={`case-wip__hero-btn${
+                    item.image.transparentBg ? ' case-wip__hero-btn--studio' : ''
+                  }`}
+                  onClick={() => setHeroZoomOpen(true)}
+                  aria-label={`Inspect full resolution view of ${item.title}`}
+                >
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    className="case-wip__hero-img"
+                  />
+                </button>
+                <figcaption className="mdb-caption">
+                  {item.image.alt} (Click to inspect full resolution.)
+                </figcaption>
+              </figure>
+            )}
 
-              <div className="case-coming-soon__content">
-                <span className="work-group__role">Under construction</span>
-                <h2 id="coming-soon-heading" className="case-coming-soon__title">
-                  Coming soon
+            {/* Structured Executive Overview */}
+            {item.brief && (
+              <section className="case-wip__brief" aria-labelledby="case-overview-heading">
+                <h2 id="case-overview-heading" className="mdb-section-title">
+                  Executive overview
                 </h2>
-                <p className="case-coming-soon__text">
-                  The full deep-dive for <strong>{item.title}</strong> is currently being assembled—diagrams, prototypes, and architecture notes are on the way. Want to see the live walkthrough now?
+                <dl className="mdb-brief">
+                  <div className="mdb-brief__row">
+                    <dt>Role</dt>
+                    <dd>{item.brief.role}</dd>
+                  </div>
+                  <div className="mdb-brief__row">
+                    <dt>Challenge</dt>
+                    <dd>{item.brief.challenge}</dd>
+                  </div>
+                  <div className="mdb-brief__row">
+                    <dt>Approach</dt>
+                    <dd>{item.brief.approach}</dd>
+                  </div>
+                  <div className="mdb-brief__row">
+                    <dt>Impact</dt>
+                    <dd>{item.brief.impact}</dd>
+                  </div>
+                </dl>
+              </section>
+            )}
+
+            {/* Honest Work-in-Progress Walkthrough Strip */}
+            <section className="case-wip__banner" aria-labelledby="case-wip-heading">
+              <div className="case-wip__banner-copy">
+                <span className="work-group__role">Full write-up in progress</span>
+                <h2 id="case-wip-heading" className="case-wip__banner-title">
+                  Want the full architecture walkthrough now?
+                </h2>
+                <p className="case-wip__banner-text">
+                  I’m currently assembling the interactive flows, wireframes, and engineering specs for <strong>{item.title}</strong>. In the meantime, I’m happy to walk through the live Figma files, code prototypes, and outcomes directly.
                 </p>
-                <div className="case-coming-soon__actions">
-                  <a
-                    className="btn btn--primary"
-                    href={`mailto:${portfolioData.contact.email}?subject=${encodeURIComponent(
-                      `Case study walkthrough: ${item.title}`
-                    )}`}
-                  >
-                    <span>Request a live walkthrough</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                  <a className="btn btn--secondary" href={hrefFor({ page: 'work' })}>
-                    <span>← Back to all work</span>
-                  </a>
-                </div>
+              </div>
+              <div className="case-coming-soon__actions">
+                <a
+                  className="btn btn--primary"
+                  href={`mailto:${portfolioData.contact.email}?subject=${encodeURIComponent(
+                    `Case study walkthrough: ${item.title}`
+                  )}`}
+                >
+                  <span>Request a live walkthrough</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+                <a className="btn btn--secondary" href={hrefFor({ page: 'work' })}>
+                  <span>← Back to all work</span>
+                </a>
               </div>
             </section>
-          </>
+          </div>
         )}
 
         {/* Previous / Next Case Study Navigation */}
@@ -275,6 +335,38 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
             onClose={closeNavLock}
           />
         )}
+
+        {heroZoomOpen &&
+          item.image &&
+          createPortal(
+            <div
+              className="mdb-lightbox"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Full-resolution preview"
+              onClick={() => setHeroZoomOpen(false)}
+            >
+              <div className="mdb-lightbox__inner" onClick={(e) => e.stopPropagation()}>
+                <button
+                  type="button"
+                  className="mdb-lightbox__close"
+                  onClick={() => setHeroZoomOpen(false)}
+                  aria-label="Close preview"
+                >
+                  ✕ Close
+                </button>
+                <div className="mdb-lightbox__scroll">
+                  <img
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    className="mdb-lightbox__img"
+                  />
+                </div>
+                <p className="mdb-lightbox__caption">{item.image.alt}</p>
+              </div>
+            </div>,
+            document.body
+          )}
       </article>
 
       <Contact

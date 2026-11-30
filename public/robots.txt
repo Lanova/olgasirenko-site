@@ -1,35 +1,82 @@
+# Robots & AI Search Agent Policy for Olga Sirenko (https://olgasirenko.com)
+# Search engines and AI retrieval/search agents are explicitly welcomed.
+
 User-agent: *
 Allow: /
 
-# Explicitly welcome AI search & retrieval agents
+# OpenAI Search & ChatGPT
 User-agent: OAI-SearchBot
 Allow: /
 
 User-agent: ChatGPT-User
 Allow: /
 
+User-agent: GPTBot
+Allow: /
+
+# Perplexity AI Search
 User-agent: PerplexityBot
 Allow: /
 
+User-agent: Perplexity-User
+Allow: /
+
+# Anthropic Claude Search & Retrieval
 User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-Web
 Allow: /
 
 User-agent: anthropic-ai
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
+# Google Search & Gemini / AI Overviews
 User-agent: Googlebot
 Allow: /
 
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+# Microsoft Bing & Copilot
 User-agent: Bingbot
+Allow: /
+
+# Apple Intelligence / Siri Search
+User-agent: Applebot
 Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
 
+# Additional AI Assistants & Knowledge Crawlers
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: Meta-ExternalAgent
+Allow: /
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Diffbot
+Allow: /
+
 Sitemap: https://olgasirenko.com/sitemap.xml
-# LLM-friendly structured profile & context:
+
+# Machine-readable profiles for AI search & recruiting agents:
 # https://olgasirenko.com/llms.txt
 # https://olgasirenko.com/llms-full.txt
+# https://olgasirenko.com/ai-profile.json

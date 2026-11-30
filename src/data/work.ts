@@ -3,6 +3,13 @@ export interface WorkStrength {
   description: string;
 }
 
+export interface CaseBriefPreview {
+  role: string;
+  challenge: string;
+  approach: string;
+  impact: string;
+}
+
 export interface CaseStudyItem {
   id: string;
   title: string;
@@ -14,6 +21,7 @@ export interface CaseStudyItem {
     alt: string;
     transparentBg?: boolean;
   };
+  brief?: CaseBriefPreview;
 }
 
 export interface WorkCompanyGroup {
@@ -67,8 +75,14 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         highlights: ['Human-in-the-Loop AI', '6-Phase Rollout'],
         locked: true,
         image: {
-          src: './images/case/vividly-hub-ai-agent-hq.webp',
+          src: '/images/case/vividly-hub-ai-agent-hq.webp',
           alt: 'Vividly Hub AI Agent workspace: personalized Hello, Dana prompt bar, My overview AI summary with high-priority exceptions (Walmart trade spend over plan, Kroger deductions, Target BOGO), KPI metric cards, and the Vividly Assistant side panel recommending a $340K dispute with plan-vs-actual chart and one-click confirmation.',
+        },
+        brief: {
+          role: 'Lead Product Designer directing core workspace architecture, AI agent interaction patterns, and the product design team.',
+          challenge: 'CPG operators relied on static reporting dashboards that forced manual cross-checking across spend, deductions, and retail forecasts before spotting high-value exceptions.',
+          approach: 'Architected a 6-phase modular hub (27 configurable tiles, 5 personal tabs) with an embedded human-in-the-loop AI assistant backed by a shared metric catalog—surfacing prioritized spend exceptions, reasoning trails, and action previews before any change executes.',
+          impact: 'Unified exception triage, recovery recommendations, and executive KPIs inside one workspace while keeping human verification gates intact for high-stakes financial actions.',
         },
       },
       {
@@ -79,8 +93,14 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         highlights: ['7 → 1 Pages Retired', '5–15× Faster Actions'],
         locked: true,
         image: {
-          src: './images/case/vividly-promotions-hq.webp',
+          src: '/images/case/vividly-promotions-hq.webp',
           alt: 'Vividly Promotions unified calendar workspace: KPI strip showing 24 promotions in view, $3.00M committed spend, 2 running today, and 19 awaiting approval, above a customer-grouped November timeline with Need my approval filter and color-coded promotion status bars.',
+        },
+        brief: {
+          role: 'Lead Product Designer owning information architecture, derived state model, timeline interaction design, and engineering handoff.',
+          challenge: 'Promotion approvals were fragmented across seven status-specific pages, creating constant context switching and slow review cycles for account managers overseeing millions in committed trade spend.',
+          approach: 'Replaced manual status buckets with derived state logic inside a single customer-grouped timeline and KPI strip, featuring a focused "Need my approval" lens and inline approval actions.',
+          impact: 'Retired 6 of 7 legacy surfaces and compressed promotion approval execution from ~15 seconds down to 1–3 seconds (5–15× faster).',
         },
       },
       {
@@ -91,8 +111,14 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         highlights: ['20,000-Row Scale', 'API & MCP Semantics'],
         locked: true,
         image: {
-          src: './images/case/vividly-bulk-editing-hq.webp',
+          src: '/images/case/vividly-bulk-editing-hq.webp',
           alt: 'Edit promotions in bulk workspace: inline spreadsheet grid for 2,000 selected rows showing a 7 values to fix validation banner, AI-suggested cells, and an open Customer Name popover resolving KRG-MA with Apply to 2 other rows option.',
+        },
+        brief: {
+          role: 'Lead Product Designer partnering directly with backend engineers on validation semantics, diff-state UX, and high-scale grid interaction.',
+          challenge: 'Legacy pass/fail spreadsheet uploads rejected entire files on minor formatting mismatches or silently dropped unmapped columns, costing operators hours of manual rework.',
+          approach: 'Designed an inline editing and diff grid that isolates unmatched values, highlights skipped columns transparently, offers AI-assisted cell suggestions with bulk "Apply to matching rows" fixes, and aligns per-cell validation rules across both REST and MCP endpoints.',
+          impact: 'Scaled cleanly to 20,000-row bulk updates while eliminating silent data loss and creating a shared validation contract usable by both human operators and AI agents.',
         },
       },
     ],
@@ -116,8 +142,14 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         ],
         locked: true,
         image: {
-          src: './images/case/qm-felix-ai-hq.webp',
+          src: '/images/case/qm-felix-ai-hq.webp',
           alt: 'Felix AI Gen AI Digital Analyst alongside an executive insight card flagging a revenue drop anomaly (-34% vs yesterday), with key metrics ($324,248 revenue, 3,450 impacted sessions), trend chart, and plain-language root-cause summary.',
+        },
+        brief: {
+          role: 'Staff Product Designer working directly with the CEO, CTO, VP of Product, and four engineering squads.',
+          challenge: 'Diagnosing digital revenue drops required jumping across dashboards, session replays, and behavioral maps—averaging 37 minutes per investigation and limiting adoption among non-technical executives.',
+          approach: 'Architected Felix AI as a unified cross-platform digital analyst combining one-click executive insight summaries with transparent tool-calling execution logs, evidence citations, and custom agent builders for technical analysts.',
+          impact: 'Cut root-cause analysis time by 80% (<7 min vs. 37 min), achieved 98% user testing success, and drove +40% AI feature opt-in across enterprise accounts.',
         },
       },
       {
@@ -132,8 +164,14 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         ],
         locked: true,
         image: {
-          src: './images/case/qm-ai-privacy-hq.webp',
+          src: '/images/case/qm-ai-privacy-hq.webp',
           alt: 'Admin Space AI Privacy & Capture Governance: setup steps for automated PII detection, CSS and URL blocklist rules, and multi-platform SDK sync, with a 99.8% data-guarded protection status and governance rule coverage charts.',
+        },
+        brief: {
+          role: 'Staff Product Designer owning enterprise privacy governance IA, multi-platform SDK rule workflows, and compliance audit UI.',
+          challenge: 'Manual PII masking and capture setup across Web, iOS, and Android caused a 30-day enterprise onboarding bottleneck and required a 90-day training cycle for Customer Success Engineers.',
+          approach: 'Introduced vertical-specific AI auto-configuration, unified URL/CSS blocklists, automated DLP remediation, and verifiable audit changelogs enforcing data minimization from day one.',
+          impact: 'Reduced privacy configuration time by >91% (3 hours down to 15 minutes) and delivered $550K+ in Customer Success Engineer time savings.',
         },
       },
       {
@@ -148,8 +186,14 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         ],
         locked: false,
         image: {
-          src: './images/case/qm-heatmaps-studio-hq.webp',
+          src: '/images/case/qm-heatmaps-studio-hq.webp',
           alt: 'Overlays & Heatmaps panel over a product page showing click heatmap density, scroll-depth markers at 71% and 54%, navigation and buy-box click zones, active metrics, and an impression confidence histogram.',
+        },
+        brief: {
+          role: 'Staff Product Designer leading end-to-end suite architecture and mentoring a Junior Product Designer.',
+          challenge: 'Real-time browser overlays (Visible) and deep heatmap analysis lived in fragmented, visually cluttered workflows with slow manual zone setup and unclear statistical reliability.',
+          approach: 'Unified both surfaces under a three-tier progressive disclosure model featuring one-click session capture, impression confidence histograms, A/B variant comparisons, and AI-suggested interaction zones.',
+          impact: 'Streamlined visual analytics from setup to insight while giving product teams clear statistical confidence directly over live pages.',
         },
       },
     ],
@@ -169,9 +213,15 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         highlights: ['Platform Unification', 'Information Architecture', '0-to-1 Portal'],
         locked: false,
         image: {
-          src: './images/case/equinix-edge-portal.webp',
+          src: '/images/case/equinix-edge-portal.webp',
           alt: 'Unified Edge Services Portal on desktop, laptop, and tablet: dashboard with projects, current billing, used storage, nodes in use, subscribed services, and an Edge Services map.',
           transparentBg: true,
+        },
+        brief: {
+          role: 'Product Design Lead owning cross-product portal IA, shared UI component patterns, responsive layouts, and front-end CSS standards.',
+          challenge: 'Equinix edge services (Edge Metal, MillenniumDB, Precision Time) were emerging as separate silos with disconnected navigation, billing views, and account permissions.',
+          approach: 'Consolidated multi-product capabilities into one unified Edge Services portal with shared navigation, subscription visibility, global IBX geography, and consistent design tokens across desktop, laptop, and tablet.',
+          impact: 'Established a single operational home for enterprise developers managing multi-service edge infrastructure and aligned executive stakeholders around a cohesive platform vision.',
         },
       },
       {
@@ -182,9 +232,15 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         highlights: ['0-to-1 Product', 'Developer Experience', 'Bare-Metal Cloud'],
         locked: false,
         image: {
-          src: './images/case/equinix-edge-metal-combo3.webp',
+          src: '/images/case/equinix-edge-metal-combo3.webp',
           alt: 'Three Edge Metal screens in sequence: the server setup wizard, a server detail page with network interfaces, and a New Connection flow linking two subnets at 10Mb.',
           transparentBg: true,
+        },
+        brief: {
+          role: 'Product Design Lead partnering with principal systems architects from initial brief through interactive code prototypes and user testing.',
+          challenge: 'Provisioning physical bare-metal servers, network interfaces, and private subnet interconnections traditionally required lengthy manual tickets and deep hardware knowledge.',
+          approach: 'Translated hardware specs, operating system selection, and L2/L3 subnet linking into a guided self-serve wizard and server detail workspace built directly on code prototypes.',
+          impact: 'Took Edge Metal concepts from initial product brief to executive funding approval in 3 weeks.',
         },
       },
       {
@@ -195,7 +251,7 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         highlights: ['Distributed Systems', 'Data Observability', 'End-to-End UX'],
         locked: false,
         image: {
-          src: './images/case/equinix-millenniumdb.webp',
+          src: '/images/case/equinix-millenniumdb.webp',
           alt: 'MillenniumDB for PostgreSQL dashboard: a universes table with locations, nodes, replication factor and status, above a universe map of global edge locations.',
         },
       },
@@ -207,9 +263,15 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         highlights: ['0-to-1 Architecture', 'Enterprise Telemetry', 'Systems Design'],
         locked: false,
         image: {
-          src: './images/case/equinix-precision-time.webp',
+          src: '/images/case/equinix-precision-time.webp',
           alt: 'Precision Time Service screens: a dashboard of nanosecond time offsets by device, service setup cards for Linux, Windows, and hardware clients, and a map of connected sites.',
           transparentBg: true,
+        },
+        brief: {
+          role: 'Product Design Lead collaborating directly with network timing engineers and executive sponsors.',
+          challenge: 'Financial and trading institutions required verifiable microsecond and nanosecond synchronization across global sites, but existing PTP/NTP tools were command-line heavy and opaque to operators.',
+          approach: 'Designed a 0-to-1 telemetry dashboard surfacing real-time nanosecond offsets by device, guided setup cards for Linux, Windows, and hardware clients, and a global site connectivity map.',
+          impact: 'Turned specialized network timing protocols into an approachable self-serve cloud service ready for enterprise adoption.',
         },
       },
     ],
@@ -242,4 +304,3 @@ export function getCaseByRoute(
   }
   return getCaseBySlug(slug);
 }
-
