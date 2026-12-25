@@ -206,11 +206,49 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
       'Led 0-to-1 product design across distributed cloud and bare-metal infrastructure, working hand-in-hand with principal systems architects, directing user testing and design systems, and contributing directly to frontend code.',
     cases: [
       {
+        id: 'equinix-precision-time',
+        title: 'Edge Precision Time-as-a-Service',
+        summary:
+          'Expanded a single monitoring page into a 7-area self-service portal for Equinix’s enterprise PTP/NTP network timing service—designed and largely built in HTML, CSS, JavaScript, and D3, and launched publicly as Equinix Precision Time in March 2021.',
+        highlights: ['Launched Publicly (GA)', '7-Area Portal + D3', '0-to-1 Architecture'],
+        locked: false,
+        image: {
+          src: '/images/case/equinix-precision-time.webp',
+          alt: 'Precision Time Service screens: a dashboard of nanosecond time offsets by device, service setup cards for Linux, Windows, and hardware clients, and a map of connected sites.',
+          transparentBg: true,
+        },
+        brief: {
+          role: 'Product Design Lead & UI Developer collaborating directly with network timing engineers and executive sponsors.',
+          challenge: 'Financial and trading institutions required verifiable microsecond and nanosecond synchronization across global sites, but existing PTP/NTP tools were command-line heavy and opaque to operators.',
+          approach: 'Designed and coded a 7-area self-service portal surfacing real-time nanosecond offsets by device, guided setup cards for Linux, Windows, and hardware clients, and a zoomable global site availability map.',
+          impact: 'Launched publicly with Equinix Precision Time in March 2021 as the self-service portal customers use to order, verify, and manage enterprise timing.',
+        },
+      },
+      {
+        id: 'equinix-edge-metal',
+        title: 'Edge Metal Bare-Metal Provisioning',
+        summary:
+          'As sole designer, mapped complex bare-metal provisioning flows and built a clickable real-time prototype in 3 weeks—organizing hardware, networking, and fleet actions into progressive levels that secured executive funding and set the blueprint for Equinix Metal.',
+        highlights: ['Funded in 3 Weeks', '0-to-1 Bare-Metal Cloud', 'Sole Designer'],
+        locked: false,
+        image: {
+          src: '/images/case/equinix-edge-metal-combo3.webp',
+          alt: 'Three Edge Metal screens in sequence: the server setup wizard, a server detail page with network interfaces, and a New Connection flow linking two subnets at 10Mb.',
+          transparentBg: true,
+        },
+        brief: {
+          role: 'Product Design Lead (sole designer) partnering with principal systems architects from initial brief through interactive prototype and stakeholder pitch.',
+          challenge: 'Provisioning physical bare-metal servers, network interfaces, and private subnet interconnections traditionally required lengthy manual tickets and deep hardware knowledge.',
+          approach: 'Translated hardware specs, operating system selection, and L2/L3 subnet linking into progressive Levels 0–2, fleet summary cards, and confirmation-gated bulk actions.',
+          impact: 'Took Edge Metal concepts from initial product brief to executive funding approval in 3 weeks and established shared Equinix Edge shell patterns.',
+        },
+      },
+      {
         id: 'equinix-unified-edge-portal',
         title: 'Unified Edge Services Portal',
         summary:
-          'Brought Equinix’s separate cloud and infrastructure products together into one unified developer portal. Designed the shared navigation, account permissions, and core UI patterns so enterprise teams could manage all their edge services in a single place instead of jumping between disconnected tools.',
-        highlights: ['Platform Unification', 'Information Architecture', '0-to-1 Portal'],
+          'Unified MillenniumDB, SmartKey, Edge Metal, and Precision Time into one account-first developer portal—introducing a shared dark navigation shell validated at 85% user satisfaction in A/B testing, a 5-level network hierarchy, and unified tenant and project billing.',
+        highlights: ['85% A/B Satisfaction', '4 Products Unified', 'Platform Architecture'],
         locked: false,
         image: {
           src: '/images/case/equinix-edge-portal.webp',
@@ -219,59 +257,21 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         },
         brief: {
           role: 'Product Design Lead owning cross-product portal IA, shared UI component patterns, responsive layouts, and front-end CSS standards.',
-          challenge: 'Equinix edge services (Edge Metal, MillenniumDB, Precision Time) were emerging as separate silos with disconnected navigation, billing views, and account permissions.',
-          approach: 'Consolidated multi-product capabilities into one unified Edge Services portal with shared navigation, subscription visibility, global IBX geography, and consistent design tokens across desktop, laptop, and tablet.',
-          impact: 'Established a single operational home for enterprise developers managing multi-service edge infrastructure and aligned executive stakeholders around a cohesive platform vision.',
-        },
-      },
-      {
-        id: 'equinix-edge-metal',
-        title: 'Edge Metal Bare-Metal Provisioning',
-        summary:
-          'Designed the 0-to-1 self-serve experience for deploying automated physical servers across global data centers. Turned complex hardware setup, networking, and API workflows into a clear, guided interface that developers could launch and configure in minutes.',
-        highlights: ['0-to-1 Product', 'Developer Experience', 'Bare-Metal Cloud'],
-        locked: false,
-        image: {
-          src: '/images/case/equinix-edge-metal-combo3.webp',
-          alt: 'Three Edge Metal screens in sequence: the server setup wizard, a server detail page with network interfaces, and a New Connection flow linking two subnets at 10Mb.',
-          transparentBg: true,
-        },
-        brief: {
-          role: 'Product Design Lead partnering with principal systems architects from initial brief through interactive code prototypes and user testing.',
-          challenge: 'Provisioning physical bare-metal servers, network interfaces, and private subnet interconnections traditionally required lengthy manual tickets and deep hardware knowledge.',
-          approach: 'Translated hardware specs, operating system selection, and L2/L3 subnet linking into a guided self-serve wizard and server detail workspace built directly on code prototypes.',
-          impact: 'Took Edge Metal concepts from initial product brief to executive funding approval in 3 weeks.',
+          challenge: 'Equinix edge services (Edge Metal, MillenniumDB, Precision Time, SmartKey) were emerging as separate silos with disconnected navigation, billing views, and account permissions.',
+          approach: 'Consolidated multi-product capabilities into one unified Edge Services portal with shared dark navigation, subscription visibility, unified onboarding and billing, and consistent design tokens across viewports.',
+          impact: 'Reached 85% user satisfaction in A/B testing for the dark navigation shell and established one operational home across Equinix’s edge portfolio.',
         },
       },
       {
         id: 'equinix-millenniumdb',
         title: 'MillenniumDB Distributed Edge Database',
         summary:
-          'Led end-to-end product design for a globally distributed database built for high-speed edge applications. Simplified cluster setup, scaling controls, and real-time performance monitoring so engineering teams could manage global data without guesswork.',
-        highlights: ['Distributed Systems', 'Data Observability', 'End-to-End UX'],
+          'Led end-to-end product design for Equinix’s globally distributed SQL/NoSQL edge database Beta—shipping a map-first console, prefilled cloud-connection wizard, CSS style guide, responsive marketing site, trial sign-up flow, and Beta brand.',
+        highlights: ['Shipped to Beta', 'Distributed Systems', 'End-to-End UX & CSS'],
         locked: false,
         image: {
           src: '/images/case/equinix-millenniumdb.webp',
           alt: 'MillenniumDB for PostgreSQL dashboard: a universes table with locations, nodes, replication factor and status, above a universe map of global edge locations.',
-        },
-      },
-      {
-        id: 'equinix-precision-time',
-        title: 'Edge Precision Time-as-a-Service',
-        summary:
-          'Built the interface from scratch for an enterprise network timing service used by financial and trading platforms where microsecond accuracy is critical. Partnered with systems architects to translate dense network protocols into straightforward setup and health-monitoring workflows.',
-        highlights: ['0-to-1 Architecture', 'Enterprise Telemetry', 'Systems Design'],
-        locked: false,
-        image: {
-          src: '/images/case/equinix-precision-time.webp',
-          alt: 'Precision Time Service screens: a dashboard of nanosecond time offsets by device, service setup cards for Linux, Windows, and hardware clients, and a map of connected sites.',
-          transparentBg: true,
-        },
-        brief: {
-          role: 'Product Design Lead collaborating directly with network timing engineers and executive sponsors.',
-          challenge: 'Financial and trading institutions required verifiable microsecond and nanosecond synchronization across global sites, but existing PTP/NTP tools were command-line heavy and opaque to operators.',
-          approach: 'Designed a 0-to-1 telemetry dashboard surfacing real-time nanosecond offsets by device, guided setup cards for Linux, Windows, and hardware clients, and a global site connectivity map.',
-          impact: 'Turned specialized network timing protocols into an approachable self-serve cloud service ready for enterprise adoption.',
         },
       },
     ],

@@ -12,7 +12,7 @@ const COLOR_TOKENS: ColorToken[] = [
   { name: 'Black Rock', hex: '#2A303C', usage: 'Primary text & selected nav', lightText: true },
   { name: 'Slate', hex: '#708096', usage: 'Page labels, table headers & pop-ups', lightText: true },
   { name: 'Link Water', hex: '#CBD0D8', usage: 'Inactive states & hairline surfaces' },
-  { name: 'Edwin Blue', hex: '#3F95F8', usage: 'Primary actions, buttons & selections', lightText: true },
+  { name: 'Edge Blue', hex: '#3F95F8', usage: 'Primary actions, buttons & selections', lightText: true },
   { name: 'Mantis', hex: '#7AC558', usage: 'Active status & success states', lightText: true },
   { name: 'Buckthorn', hex: '#F69F2A', usage: 'Pending states & caution alerts', lightText: true },
   { name: 'Equinix Red', hex: '#ED1C24', usage: 'Destructive actions & warnings', lightText: true },

@@ -20,18 +20,18 @@ const PORTRAIT_URL = `${SITE_ORIGIN}/images/portrait-about.jpg`;
 const PORTRAIT_ALT =
   'Portrait of Olga Sirenko, Principal Product Designer and AI Systems Architect in the Seattle and Portland Pacific Northwest area';
 
-const SITE_TITLE = 'Olga Sirenko · Principal Product Designer & AI Architect';
+const SITE_TITLE = 'Olga Sirenko · Principal Product Designer | Seattle–Portland';
 const SITE_DESCRIPTION =
-  'Olga Sirenko is a Principal Product Designer & AI Systems Architect in Seattle–Portland (PNW) with 12+ yrs in enterprise SaaS, agentic UX & AI governance.';
-const ABOUT_TITLE = 'About · Olga Sirenko · Product Design Leader (Seattle, PNW)';
+  'Principal Product Designer in Seattle & Portland building complex portals, cloud consoles, B2B SaaS & AI systems at Equinix, Quantum Metric & Vividly.';
+const ABOUT_TITLE = 'About · Olga Sirenko · Principal Product Designer (Seattle–Portland)';
 const ABOUT_DESCRIPTION =
-  'Principal Product Designer & Design Leader in Seattle–Portland (PNW) with a Computer Programming degree and 12+ yrs in enterprise SaaS, AI architecture & DesignOps.';
-const ADVISORY_TITLE = 'AI UX Advisory & 48-Hour Audit · Olga Sirenko';
+  'Principal Product Designer & Systems Architect in Seattle & Portland with a Computer Programming degree and 12+ yrs in complex portals, enterprise SaaS & AI.';
+const ADVISORY_TITLE = 'Enterprise Portal & AI UX Advisory · Olga Sirenko (Seattle–Portland)';
 const ADVISORY_DESCRIPTION =
-  '48-hour asynchronous AI UX architecture audits ($1,500 flat) and fractional product design leadership in Seattle, PNW & globally for SaaS and AI teams.';
-const WRITING_TITLE = 'Writing on Agentic UX & AI Systems · Olga Sirenko';
+  '48-hour asynchronous enterprise portal & AI UX architecture audits ($1,500 flat) and fractional principal design leadership in Seattle, Portland & remotely.';
+const WRITING_TITLE = 'Writing on Enterprise Portals & Agentic UX · Olga Sirenko';
 const WRITING_DESCRIPTION =
-  'Technical essays by Principal Product Designer Olga Sirenko on agentic UX, non-deterministic state design, dual-audience UI, and enterprise SaaS.';
+  'Technical essays by Principal Product Designer Olga Sirenko on enterprise portal architecture, agentic UX, dual-audience UI & non-deterministic states.';
 
 function resolveAbsoluteAssetUrl(relativePath?: string): string {
   if (!relativePath) return PORTRAIT_URL;
@@ -305,7 +305,7 @@ export function App() {
         ogType: 'website',
         canonicalPath: '/',
         keywords:
-          'Olga Sirenko, Principal Product Designer, AI Systems Architect, Seattle Product Designer, Enterprise SaaS UX, Agentic AI UX, Auto-PII Governance, Vividly, Quantum Metric, Equinix',
+          'Olga Sirenko, Principal Product Designer Seattle, Principal Product Designer Portland, Complex Enterprise Portals UX, Developer Portal Designer, Multi-Service Cloud Console UX, B2B Enterprise SaaS, AI Systems Architect, Auto-PII Governance, Equinix, Quantum Metric, Vividly',
         schema: {
           '@context': 'https://schema.org',
           '@type': 'CollectionPage',
@@ -328,16 +328,21 @@ export function App() {
     } else if (target.page === 'case' && targetCase) {
       const isPrecisionTime = targetCase.item.id === 'equinix-precision-time';
       const isEdgeMetal = targetCase.item.id === 'equinix-edge-metal';
+      const isUnifiedPortal = targetCase.item.id === 'equinix-unified-edge-portal';
       const caseTitle = isPrecisionTime
         ? 'Equinix Precision Time Portal | UX Case Study | Olga Sirenko'
         : isEdgeMetal
           ? 'Equinix Edge Metal Bare Metal Prototype | UX Case Study | Olga Sirenko'
-          : `${targetCase.item.title} · ${targetCase.group.company} · Olga Sirenko`;
+          : isUnifiedPortal
+            ? 'Equinix Edge Services Portal | UX Case Study | Olga Sirenko'
+            : `${targetCase.item.title} · ${targetCase.group.company} · Olga Sirenko`;
       const caseDescription = isPrecisionTime
         ? "How I turned a single status page into Equinix's self-service Precision Time portal: dashboards, device management and setup, launched in 2021."
         : isEdgeMetal
           ? "How a 3-week interactive prototype made a complex bare metal service feel simple and got Equinix's Edge Metal project funded."
-          : targetCase.item.summary;
+          : isUnifiedPortal
+            ? 'How I unified four Equinix edge services into one portal with a shared dashboard and design system, reaching 85% user satisfaction in A/B testing.'
+            : targetCase.item.summary;
       const casePath = `/work/${encodeURIComponent(targetCase.group.id)}/${encodeURIComponent(targetCase.item.id)}`;
       const caseImageUrl = resolveAbsoluteAssetUrl(targetCase.item.image?.src);
       const caseImageAlt = targetCase.item.image?.alt ?? `${targetCase.item.title} — ${targetCase.group.company} case study by Olga Sirenko`;
@@ -353,8 +358,9 @@ export function App() {
           targetCase.group.company,
           targetCase.item.title,
           ...targetCase.item.highlights,
+          'Complex Enterprise Portal UX',
           'Enterprise UX Case Study',
-          'Product Design',
+          'Product Designer Seattle Portland',
         ].join(', '),
         schema: {
           '@context': 'https://schema.org',
@@ -404,7 +410,7 @@ export function App() {
               url: `${SITE_ORIGIN}/about`,
               name: ABOUT_TITLE,
               description: ABOUT_DESCRIPTION,
-              dateModified: '2026-11-29',
+              dateModified: '2026-12-24',
               mainEntity: { '@id': `${SITE_ORIGIN}/#person` },
             },
             {
@@ -424,7 +430,7 @@ export function App() {
         ogType: 'website',
         canonicalPath: '/advisory',
         keywords:
-          'AI UX Architecture Audit, Fractional Product Design Leader, 48-Hour AI UX Audit, Non-Deterministic State Design Advisory, Agentic AI UX Consultant Seattle',
+          'Enterprise Portal UX Audit, AI UX Architecture Audit, Fractional Principal Product Designer Seattle Portland, 48-Hour UX Audit, CEO CTO Design Partner, Non-Deterministic State Design Advisory',
         schema: {
           '@context': 'https://schema.org',
           '@graph': [

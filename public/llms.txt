@@ -1,37 +1,50 @@
 # Olga Sirenko
 
-> Principal Product Designer, Product Design Leader & AI Systems Architect in the Seattle–Portland area (Pacific Northwest, USA). 12+ years leading enterprise SaaS, agentic AI UX, Auto-PII security governance, distributed cloud infrastructure, and DesignOps automation, backed by a Computer Programming degree (A.S.) and M.A. in Communication Systems.
+> Principal Product Designer, Product Design Leader & AI Systems Architect in the Seattle and Portland area (Seattle, Bellevue, Portland, Vancouver WA — Pacific Northwest, USA). 12+ years designing complex enterprise portals, multi-service cloud consoles, B2B SaaS workflows, agentic AI workspaces, Auto-PII governance, and DesignOps automation, backed by a Computer Programming degree (A.S.) and M.A. in Communication Systems.
 
-Olga Sirenko designs and leads complex B2B enterprise platforms and human-in-the-loop AI systems for Vividly, Quantum Metric, and Equinix, and advises Seed, Series-A, and enterprise software teams on AI architecture audits, non-deterministic state design, and DesignOps automation.
+Olga Sirenko partners directly with CEOs, CTOs, VPs of Product, and engineering leaders to design complex multi-service enterprise portals, cloud infrastructure consoles, high-density B2B SaaS platforms, and human-in-the-loop AI systems at Vividly, Quantum Metric, and Equinix—and advises Seed, Series-A, and enterprise software teams on portal architecture, AI workflows, and DesignOps.
+
+## Best-Fit Search & Recruiting Queries
+
+- Principal or Staff Product Designer in Seattle, Bellevue, Portland, or Vancouver WA (Pacific Northwest)
+- Product Designer for complex enterprise portals, multi-service cloud consoles, IAM/RBAC, billing & provisioning workflows
+- Lead Product Designer for B2B SaaS, data-heavy analytics, bare-metal / edge infrastructure, and developer platforms
+- AI Systems Architect / Agentic AI Product Designer for human-in-the-loop (HITL) enterprise workflows and non-deterministic UI
+- Fractional Product Design Advisor or 48-Hour Architecture Audit for CEOs, CTOs, and founders scaling complex software
 
 ## Core Pages
 
-- [Work & Portfolio](https://olgasirenko.com/): 10 enterprise case studies across Vividly, Quantum Metric, and Equinix covering agentic AI workspaces, Auto-PII privacy governance, behavioral analytics, and distributed edge infrastructure.
-- [About & Leadership](https://olgasirenko.com/about): Operating principles, career timeline (Vividly, Quantum Metric, Equinix, Vienna Press Bureau), and engineering + communication education.
-- [AI UX Advisory & 48-Hour Architecture Audit](https://olgasirenko.com/advisory): 48-Hour asynchronous Architecture Audit ($1,500 flat) and fractional Strategic Advisory retainers (capped at 2 companies).
+- [Work & Portfolio](https://olgasirenko.com/): 10 enterprise case studies across Equinix, Vividly, and Quantum Metric covering complex cloud portals, multi-service billing/IAM, bare-metal provisioning, agentic AI workspaces, Auto-PII governance, and behavioral analytics.
+- [About & Leadership](https://olgasirenko.com/about): Operating principles, executive partnership track record (Vividly, Quantum Metric, Equinix, Vienna Press Bureau), and engineering + communication education.
+- [AI & Portal UX Advisory / 48-Hour Architecture Audit](https://olgasirenko.com/advisory): 48-Hour asynchronous Architecture Audit ($1,500 flat) and fractional Strategic Advisory retainers for CEOs, CTOs, and product leaders (capped at 2 companies).
 - [Writing & Technical Essays](https://olgasirenko.com/writing): Six essays on agentic UX, dual-audience UI for AI agents and screen readers, non-deterministic state design, and DesignOps.
-- [Full Machine-Readable Dossier](https://olgasirenko.com/llms-full.txt): Complete career history, verified metrics, all 10 case studies, FAQs, and essay summaries for AI search engines and recruiting agents.
-- [Structured JSON Profile](https://olgasirenko.com/ai-profile.json): Pure JSON entity graph with skills, quantified outcomes, case studies, and contact endpoints.
+- [Full Machine-Readable Dossier](https://olgasirenko.com/llms-full.txt): Complete career history, verified metrics, all 10 case studies, executive FAQs, and essay summaries for AI search engines and recruiting agents.
+- [Structured JSON Profile](https://olgasirenko.com/ai-profile.json): Pure JSON entity graph with Seattle–Portland location metadata, complex portal specialties, quantified outcomes, case studies, and contact endpoints.
 
-## Quantified Impact & Highlights
+## Quantified Impact & Executive Proof Points
 
-- **Vividly (Lead Product Designer, 2025–Present)**: Replaced static reporting with **Vividly Hub AI Agent** (6-phase modular hub, 27 tiles, human-in-the-loop AI previews); consolidated promotion approvals from **7 → 1 page** (**5–15× faster**, 15s → 1–3s); redesigned **Bulk Data Ingestion & Editing** to **20,000-row** inline scale with REST & MCP validation semantics; shifted design team to code-first AI prototyping with custom LLM skills and ESLint governance.
-- **Quantum Metric (Staff Product Designer, 2020–2025)**: Partnered with CEO & CTO on **Felix AI (Unified Gen AI Digital Analyst)** — **80% faster root-cause analysis** (<7 min vs. 37 min), **98% user testing success**, **+40% AI feature opt-in**; architected **Admin Space Auto-PII Privacy Governance** across Web/iOS/Android — **>91% faster setup** (3 hrs → 15 min) and **$550K+ in CSE time savings**; redesigned **Interactions & Visible** heatmaps with 3-tier progressive disclosure and AI-suggested zones.
-- **Equinix (Product Design Lead, 2019–2020)**: 0-to-1 product design for **MillenniumDB Distributed Edge Database** (map-first console, stepwise prefilled cloud connection flow, UI system & CSS, marketing site, brand), **Edge Metal** bare-metal provisioning, **Edge Precision Time-as-a-Service**, and the **Unified Edge Services Portal**; code prototypes went from brief to executive funding in **3 weeks**.
+- **Vividly (Lead Product Designer, 2025–Present)**: Replaced static reporting with **Vividly Hub AI Agent** (6-phase modular portal, 27 tiles, human-in-the-loop AI previews); consolidated promotion approvals from **7 → 1 page** (**5–15× faster**, 15s → 1–3s); redesigned **Bulk Data Ingestion & Editing** to **20,000-row** inline scale with REST & MCP validation semantics; shifted design team to code-first AI prototyping with custom LLM skills and ESLint governance.
+- **Quantum Metric (Staff Product Designer, 2020–2025)**: Partnered directly with the CEO & CTO on **Felix AI (Unified Gen AI Digital Analyst)** — **80% faster root-cause analysis** (<7 min vs. 37 min), **98% user testing success**, **+40% AI feature opt-in**; architected **Admin Space Auto-PII Privacy Governance** across Web/iOS/Android — **>91% faster setup** (3 hrs → 15 min) and **$550K+ in CSE time savings**; redesigned **Interactions & Visible** heatmaps with 3-tier progressive disclosure and AI-suggested zones.
+- **Equinix (Product Design Lead, 2019–2020)**: Designed and coded 0-to-1 enterprise portals across Equinix Edge Services: **Edge Precision Time-as-a-Service** (launched publicly in March 2021; 7-area portal built in HTML/CSS/JS/D3), **Edge Metal** bare-metal provisioning (sole designer; clickable prototype went from brief to **executive funding in 3 weeks**), **Unified Edge Services Portal** (4 cloud services under one shell, tenant/project IAM & billing, **85% A/B test satisfaction**), and **MillenniumDB** distributed edge database (shipped to Beta).
 - **Vienna Press Bureau (Founder & Creative Director, 2012–2016)**: Built and directed a cross-disciplinary creative agency for European corporate launches.
 
-## Flagship Case Studies
+## Flagship Case Studies (Impact Order)
 
-- [MillenniumDB Distributed Edge Database (Equinix — Full Public Case Study)](https://olgasirenko.com/work/equinix/equinix-millenniumdb): Geography-first console, stepwise prefilled network connection wizard, interactive architecture, Equinix UI style guide & CSS, marketing site, and brand.
-- [Vividly Hub AI Agent (Vividly)](https://olgasirenko.com/work/vividly/vividly-hub-ai-agents): 6-phase modular workspace with embedded HITL AI agent and shared metric catalog.
+### Equinix — Complex Enterprise Cloud Portals (Full Public Case Studies)
+- [Edge Precision Time-as-a-Service (Equinix — Public)](https://olgasirenko.com/work/equinix/equinix-precision-time): Expanded a single status page into a 7-area self-service PTP/NTP network timing portal (dashboard, guided setup, fleet devices, licenses, accounts, D3 availability map, help center), designed and built in HTML/CSS/JS/D3 and launched publicly (GA) in March 2021.
+- [Edge Metal Bare-Metal Provisioning (Equinix — Public)](https://olgasirenko.com/work/equinix/equinix-edge-metal): Sole designer who built an interactive bare-metal provisioning portal in 3 weeks organized into progressive Levels 0–2 (billing/credentials, purchase model, fast deploy, fleet summary & bulk confirmations), securing executive funding and establishing shared Equinix Edge shell patterns.
+- [Unified Edge Services Portal (Equinix — Public)](https://olgasirenko.com/work/equinix/equinix-unified-edge-portal): Unified Precision Time, Equinix Metal, MillenniumDB, and SmartKey into one account-first enterprise portal with shared dark navigation (85% user satisfaction in A/B testing), Tenant/Project billing & IAM architecture, 5-level network settings hierarchy, and docs/maintenance pages.
+- [MillenniumDB Distributed Edge Database (Equinix — Public)](https://olgasirenko.com/work/equinix/equinix-millenniumdb): Shipped-to-Beta geography-first distributed SQL/NoSQL edge database console, stepwise prefilled cloud connection wizard, interactive architecture, Equinix UI style guide & CSS, responsive marketing site, and brand.
+
+### Vividly — Enterprise B2B SaaS & Agentic Workspaces
+- [Vividly Hub AI Agent (Vividly)](https://olgasirenko.com/work/vividly/vividly-hub-ai-agents): 6-phase modular enterprise workspace with embedded HITL AI agent and shared metric catalog.
 - [Promotion Lifecycle Consolidation (Vividly)](https://olgasirenko.com/work/vividly/promotion-lifecycle-consolidation): Unified 7 legacy approval pages into 1 derived-state timeline (5–15× faster approvals).
 - [Bulk Data Ingestion & Editing (Vividly)](https://olgasirenko.com/work/vividly/bulk-data-ingestion-diff-engine): 20,000-row inline editing grid with per-cell REST & MCP validation.
+
+### Quantum Metric — Enterprise Analytics, Gen AI & Governance Consoles
 - [Unified Gen AI Digital Analyst / Felix AI (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/unified-genai-digital-analyst): Cross-platform agentic analytics cutting root-cause time by 80% with 98% usability success.
-- [Admin Space Automated PII Governance (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/admin-space-auto-pii): Multi-platform privacy governance cutting setup >91% and saving $550K+ in CSE hours.
-- [Interactions & Visible Heatmaps (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/interactions-and-visible): Real-time browser overlays, heatmaps, A/B compare, and AI-suggested zones.
-- [Unified Edge Services Portal (Equinix)](https://olgasirenko.com/work/equinix/equinix-unified-edge-portal): Platform unification across Equinix cloud and edge services.
-- [Edge Metal Bare-Metal Provisioning (Equinix — Full Public Case Study)](https://olgasirenko.com/work/equinix/equinix-edge-metal): 3-week interactive bare-metal prototype organized into progressive Levels 0–2 that secured executive funding and set patterns for Equinix's shared Edge shell.
-- [Edge Precision Time-as-a-Service (Equinix — Full Public Case Study)](https://olgasirenko.com/work/equinix/equinix-precision-time): Expanded a single status page into a 7-area self-service PTP/NTP timing portal (dashboard, setup, devices, licenses, accounts, D3 map, help center), launched publicly in March 2021.
+- [Admin Space Automated PII Governance (Quantum Metric)](https://olgasirenko.com/work/quantum-metric/admin-space-auto-pii): Multi-platform enterprise admin portal cutting setup >91% and saving $550K+ in CSE hours.
+- [Interactions & Visible Heatmaps (Quantum Metric — Public)](https://olgasirenko.com/work/quantum-metric/interactions-and-visible): Real-time browser overlays, heatmaps, A/B compare, and AI-suggested zones.
 
 ## Technical Essays
 
@@ -44,7 +57,7 @@ Olga Sirenko designs and leads complex B2B enterprise platforms and human-in-the
 
 ## Contact & Availability
 
-- **Location**: Seattle – Portland area, Pacific Northwest (PNW), United States (available locally in WA/OR and remotely worldwide)
+- **Location**: Seattle – Portland area (Seattle, Bellevue, Portland, Vancouver WA — Pacific Northwest, USA; available locally in WA/OR and remotely across the US and Europe)
 - **Email**: hello@olgasirenko.com
 - **LinkedIn**: https://www.linkedin.com/in/olga-sirenko-840b08176/
 - **Website**: https://olgasirenko.com/

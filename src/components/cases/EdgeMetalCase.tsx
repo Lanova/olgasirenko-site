@@ -3,6 +3,8 @@ import { createPortal } from 'react-dom';
 import { hrefFor } from '../../hooks/useRoute';
 import { EdgeMetalFlowDiagram } from './EdgeMetalFlowDiagram';
 import { EdgeMetalHeroConsole } from './EdgeMetalHeroConsole';
+import { EdgeMetalPrototypeStates } from './EdgeMetalPrototypeStates';
+import { CaseExecutiveSummary } from './CaseExecutiveSummary';
 
 const EQUINIX_METAL_ANNOUNCEMENT_URL =
   'https://newsroom.equinix.com/2020-10-06-Equinix-Unveils-Fully-Automated-and-Interconnected-Bare-Metal-Service';
@@ -89,7 +91,7 @@ const TOOLS = [
     name: 'Moqups',
     role: 'User flows and low-fidelity wireframes',
     logos: [
-      { src: '/images/case/millenniumdb/tools/moqups.png', alt: 'Moqups logo' },
+      { src: '/images/case/millenniumdb/tools/moqups.svg', alt: 'Moqups logo' },
     ],
   },
   {
@@ -135,14 +137,13 @@ export const EdgeMetalCase: React.FC = () => {
           </a>
         </p>
 
-        <dl className="mdb-brief">
-          {BRIEF_ITEMS.map((row) => (
-            <div key={row.label} className="mdb-brief__row">
-              <dt>{row.label}</dt>
-              <dd>{row.text}</dd>
-            </div>
-          ))}
-        </dl>
+        <CaseExecutiveSummary
+          outcome="Clickable real-time prototype built in 3 weeks — secured executive funding."
+          role="Sole Product Designer (user flows, wireframes & interactive prototype)."
+          scope="First-time setup, server deploy, fleet overview, networking & shared Edge shell."
+          lever="Show complexity in levels — ask only for what’s needed to deploy first, and unfold everything else on demand."
+          fullBrief={BRIEF_ITEMS}
+        />
       </header>
 
       {/* Hero: Modernized Interactive Servers Overview Console */}
@@ -258,6 +259,9 @@ export const EdgeMetalCase: React.FC = () => {
             <strong>Information first, then the list.</strong> Annotated whiteboard sketch testing Storage, Billing, and Warning cards above the sortable fleet table and duplicate/delete confirmation pop-ups (click to zoom).
           </figcaption>
         </figure>
+
+        {/* Curated 6-screen prototype walkthrough */}
+        <EdgeMetalPrototypeStates onZoom={(item) => setLightbox(item)} />
       </section>
 
       {/* The first piece of a shared Edge shell */}
@@ -303,7 +307,7 @@ export const EdgeMetalCase: React.FC = () => {
             onClick={() =>
               setLightbox({
                 src: '/assets/aistudio/bottom_586f2fcb.png',
-                alt: 'Three Edge Metal views showing inbound/outbound bandwidth usage graphs, the bla_05.hostname.com server detail screen with charge, bandwidth, and processor cards, and the Create Private Network builder spanning NY, SV, and DC locations.',
+                alt: 'Three Edge Metal views showing inbound/outbound bandwidth usage graphs, the single-server detail screen with charge, bandwidth, and processor cards, and the Create Private Network builder spanning NY, SV, and DC locations.',
                 caption:
                   'Server drill-down and networking inside the shared Edge shell: bandwidth usage telemetry, single-server detail cards & hardware specs, and cross-metro Create Private Network builder (NY, SV, DC).',
               })
@@ -312,7 +316,7 @@ export const EdgeMetalCase: React.FC = () => {
           >
             <img
               src="/assets/aistudio/bottom_586f2fcb.png"
-              alt="Three Edge Metal views showing inbound/outbound bandwidth usage graphs, the bla_05.hostname.com server detail screen with charge, bandwidth, and processor cards, and the Create Private Network builder spanning NY, SV, and DC locations."
+              alt="Three Edge Metal views showing inbound/outbound bandwidth usage graphs, the single-server detail screen with charge, bandwidth, and processor cards, and the Create Private Network builder spanning NY, SV, and DC locations."
               className="pt-media-img"
             />
           </button>

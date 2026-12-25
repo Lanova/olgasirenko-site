@@ -14,40 +14,40 @@ interface ServerRow {
 const INITIAL_SERVERS: ServerRow[] = [
   {
     id: 'srv-1',
-    name: 'bla_01.hostname.com',
+    name: 'sv1-edge-01.equinix.com',
     location: 'SV1',
     serverType: 't1.small.x86',
-    osType: 'Windows',
+    osType: 'CentOS 7',
     tags: ['Millennium', 'Project1'],
     quantity: 3,
     status: 'Running',
   },
   {
     id: 'srv-2',
-    name: 'bla_02.hostname.com',
+    name: 'sv1-edge-02.equinix.com',
     location: 'SV1',
     serverType: 't1.small.x86',
-    osType: 'Windows',
+    osType: 'CentOS 7',
     tags: ['Millennium'],
     quantity: 3,
     status: 'Running',
   },
   {
     id: 'srv-3',
-    name: 'bla_03.hostname.com',
+    name: 'sv1-edge-03.equinix.com',
     location: 'SV1',
     serverType: 't1.small.x86',
-    osType: 'Windows',
+    osType: 'Ubuntu LTS',
     tags: ['Project2'],
     quantity: 3,
     status: 'Running',
   },
   {
     id: 'srv-4',
-    name: 'bla_04.hostname.com',
+    name: 'sv1-edge-04.equinix.com',
     location: 'SV1',
     serverType: 't1.small.x86',
-    osType: 'Windows',
+    osType: 'Windows Server',
     tags: [],
     quantity: 3,
     status: 'Running',
@@ -122,7 +122,7 @@ export const EdgeMetalHeroConsole: React.FC = () => {
       const clones: ServerRow[] = toClone.map((row, i) => ({
         ...row,
         id: `${row.id}-copy-${Date.now()}-${i}`,
-        name: row.name.replace('.hostname.com', `_copy.hostname.com`),
+        name: row.name.replace('.equinix.com', `-copy.equinix.com`),
       }));
       setServers((prev) => [...prev, ...clones]);
       showToast(`Duplicated ${clones.length} server configuration${clones.length === 1 ? '' : 's'} in SV1.`);

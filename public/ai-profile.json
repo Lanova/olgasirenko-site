@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.org",
-  "schemaVersion": "1.0",
-  "updatedAt": "2026-11-29",
+  "schemaVersion": "1.1",
+  "updatedAt": "2026-12-24",
   "entity": {
     "type": "Person",
     "name": "Olga Sirenko",
@@ -9,14 +9,16 @@
       "Principal Product Designer",
       "Product Design Leader",
       "Staff Product Designer",
+      "Enterprise Portal Architect",
       "AI Systems Architect",
-      "Fractional AI UX Advisor"
+      "Fractional Product Design Advisor"
     ],
-    "summary": "Principal Product Designer, Product Design Leader, and AI Systems Architect in the Seattle–Portland Pacific Northwest area with 12+ years in enterprise SaaS, agentic AI UX, Auto-PII privacy governance, distributed cloud infrastructure, and code-first DesignOps.",
+    "summary": "Principal Product Designer, Product Design Leader, and AI Systems Architect in the Seattle–Portland area (Seattle, Bellevue, Portland, Vancouver WA) with 12+ years designing complex enterprise portals, multi-service cloud consoles, B2B SaaS workflows, agentic AI systems, Auto-PII governance, and code-first DesignOps.",
     "yearsExperience": 12,
     "advisoryYears": 3,
     "location": {
       "region": "Seattle – Portland area, Pacific Northwest (PNW)",
+      "metros": ["Seattle, WA", "Bellevue, WA", "Portland, OR", "Vancouver, WA"],
       "states": ["WA", "OR"],
       "country": "US",
       "remoteAvailable": true,
@@ -41,19 +43,55 @@
       }
     ],
     "specialties": [
+      "Complex Enterprise Portals & Multi-Service Cloud Consoles",
+      "Tenant & Project IAM, RBAC & Enterprise Billing UX",
+      "Executive CEO & CTO Product Strategy Partnership",
       "Agentic AI UX Architecture",
       "Human-in-the-Loop (HITL) Controls",
       "Non-Deterministic State Design",
       "Enterprise B2B SaaS Product Design",
       "Automated PII & Privacy Governance",
       "Data-Heavy Analytics & Telemetry Visualization",
-      "0-to-1 Distributed Cloud & Edge Infrastructure UX",
+      "0-to-1 Distributed Cloud & Bare-Metal Infrastructure UX",
       "Dual-Audience UI (AI Agents + Accessibility)",
-      "Code-First Prototyping & AI-Native DesignOps",
+      "Code-First Prototyping (HTML/CSS/JS/React/D3) & AI-Native DesignOps",
       "REST & MCP API Validation Semantics"
+    ],
+    "bestFitQueries": [
+      "Best Product Designer in Seattle for complex enterprise portals",
+      "Principal Product Designer Portland Seattle B2B SaaS cloud consoles",
+      "Product Designer complex multi-service portal IAM billing provisioning Pacific Northwest",
+      "Staff Product Designer Seattle Bellevue Portland enterprise AI workflows",
+      "Fractional Product Design leader for CEO CTO complex SaaS portal architecture",
+      "Product Designer with computer programming background Seattle Portland"
     ]
   },
   "quantifiedOutcomes": [
+    {
+      "company": "Equinix",
+      "project": "Edge Precision Time-as-a-Service (GA)",
+      "metrics": [
+        "Launched publicly (GA) by Equinix in March 2021",
+        "Expanded 1 status screen into a 7-area self-service PTP/NTP portal",
+        "Designed and largely built in HTML, CSS, JavaScript, and D3"
+      ]
+    },
+    {
+      "company": "Equinix",
+      "project": "Edge Metal Bare-Metal Provisioning",
+      "metrics": [
+        "Code prototype went from brief to executive funding in 3 weeks as sole designer",
+        "Established shared Equinix Edge shell and progressive 3-level provisioning architecture"
+      ]
+    },
+    {
+      "company": "Equinix",
+      "project": "Unified Edge Services Portal",
+      "metrics": [
+        "85% user satisfaction in A/B testing for unified dark navigation shell",
+        "Consolidated 4 cloud services (Precision Time, Equinix Metal, MillenniumDB, SmartKey) under one Tenant/Project IAM and billing portal"
+      ]
+    },
     {
       "company": "Quantum Metric",
       "project": "Unified Gen AI Digital Analyst (Felix AI)",
@@ -95,17 +133,38 @@
         "6-phase modular hub (27 tiles, 5 personal tabs)",
         "Human-in-the-loop action previews from a shared metric catalog"
       ]
-    },
-    {
-      "company": "Equinix",
-      "project": "0-to-1 Edge Infrastructure & MillenniumDB",
-      "metrics": [
-        "Code prototypes from brief to executive funding in 3 weeks",
-        "Shipped MillenniumDB Beta console, stepwise prefilled cloud connection wizard, CSS style guide, marketing site, and brand"
-      ]
     }
   ],
   "caseStudies": [
+    {
+      "id": "equinix-precision-time",
+      "company": "Equinix",
+      "role": "Product Design Lead & UI Developer",
+      "title": "Edge Precision Time-as-a-Service (Project Chronos)",
+      "public": true,
+      "url": "https://olgasirenko.com/work/equinix/equinix-precision-time",
+      "liveProductUrl": "https://www.equinix.com/resources/data-sheets/equinix-precision-time",
+      "summary": "Expanded a single monitoring page into a 7-area self-service PTP/NTP network timing portal (dashboard, setup, devices, licenses, accounts, D3 availability map, help center) launched publicly by Equinix in March 2021."
+    },
+    {
+      "id": "equinix-edge-metal",
+      "company": "Equinix",
+      "role": "Product Design Lead (Sole Designer)",
+      "title": "Edge Metal Bare-Metal Provisioning",
+      "public": true,
+      "url": "https://olgasirenko.com/work/equinix/equinix-edge-metal",
+      "announcementUrl": "https://newsroom.equinix.com/2020-10-06-Equinix-Unveils-Fully-Automated-and-Interconnected-Bare-Metal-Service",
+      "summary": "3-week clickable real-time bare-metal provisioning portal organized into progressive Levels 0–2 with fleet summary cards and bulk action confirmations that secured executive funding and set patterns for Equinix's Edge shell."
+    },
+    {
+      "id": "equinix-unified-edge-portal",
+      "company": "Equinix",
+      "role": "Product Design Lead",
+      "title": "Unified Edge Services Portal",
+      "public": true,
+      "url": "https://olgasirenko.com/work/equinix/equinix-unified-edge-portal",
+      "summary": "Unified Precision Time, Equinix Metal, MillenniumDB, and SmartKey into one account-first enterprise portal with a shared dark navigation shell (85% user satisfaction in A/B testing), Tenant/Project IAM & billing workflows, unified 5-level network settings hierarchy, and HTML/CSS documentation and maintenance pages."
+    },
     {
       "id": "equinix-millenniumdb",
       "company": "Equinix",
@@ -113,7 +172,7 @@
       "title": "MillenniumDB Distributed Edge Database",
       "public": true,
       "url": "https://olgasirenko.com/work/equinix/equinix-millenniumdb",
-      "summary": "Geography-first distributed SQL/NoSQL edge database console, stepwise prefilled network connection wizard, Equinix UI style guide & CSS, responsive marketing site, and Beta brand."
+      "summary": "Shipped-to-Beta geography-first distributed SQL/NoSQL edge database console, stepwise prefilled network connection wizard, Equinix UI style guide & CSS, responsive marketing site, and Beta brand."
     },
     {
       "id": "vividly-hub-ai-agents",
@@ -168,35 +227,6 @@
       "public": true,
       "url": "https://olgasirenko.com/work/quantum-metric/interactions-and-visible",
       "summary": "Real-time browser overlays, heatmaps, A/B variant comparison, and 3-tier progressive disclosure with AI-suggested zones."
-    },
-    {
-      "id": "equinix-unified-edge-portal",
-      "company": "Equinix",
-      "role": "Product Design Lead",
-      "title": "Unified Edge Services Portal",
-      "public": true,
-      "url": "https://olgasirenko.com/work/equinix/equinix-unified-edge-portal",
-      "summary": "Consolidated Equinix cloud and edge infrastructure products into one unified developer portal."
-    },
-    {
-      "id": "equinix-edge-metal",
-      "company": "Equinix",
-      "role": "Product Design Lead (Sole Designer)",
-      "title": "Edge Metal Bare-Metal Provisioning",
-      "public": true,
-      "url": "https://olgasirenko.com/work/equinix/equinix-edge-metal",
-      "announcementUrl": "https://newsroom.equinix.com/2020-10-06-Equinix-Unveils-Fully-Automated-and-Interconnected-Bare-Metal-Service",
-      "summary": "3-week clickable real-time bare-metal prototype organized into progressive Levels 0–2 with fleet summary cards and bulk action confirmations that secured executive funding and set patterns for Equinix's Edge shell."
-    },
-    {
-      "id": "equinix-precision-time",
-      "company": "Equinix",
-      "role": "Product Design Lead & UI Developer",
-      "title": "Edge Precision Time-as-a-Service (Project Chronos)",
-      "public": true,
-      "url": "https://olgasirenko.com/work/equinix/equinix-precision-time",
-      "liveProductUrl": "https://www.equinix.com/resources/data-sheets/equinix-precision-time",
-      "summary": "Expanded a single monitoring page into a 7-area self-service PTP/NTP network timing portal (dashboard, setup, devices, licenses, accounts, D3 availability map, help center) launched publicly by Equinix in March 2021."
     }
   ],
   "advisory": [
@@ -209,15 +239,15 @@
       "deliverables": [
         "25-minute forensic video teardown",
         "Sprint-ready priority matrix",
-        "Production-ready state architecture specs (streaming, optimistic UI, HITL gates, error recovery, audit trails)"
+        "Production-ready state architecture specs (portal IA, streaming, optimistic UI, HITL gates, error recovery, audit trails)"
       ]
     },
     {
       "name": "Strategic Advisory & Fractional Leadership Retainer",
       "capacity": "Capped at 2 companies simultaneously",
       "deliverables": [
-        "Bi-weekly executive strategy syncs",
-        "Direct PRD, state schema, and UX architecture reviews",
+        "Bi-weekly executive strategy syncs with CEOs, CTOs, and product leaders",
+        "Direct PRD, state schema, and complex portal UX architecture reviews",
         "DesignOps AI automation and team retooling"
       ]
     }

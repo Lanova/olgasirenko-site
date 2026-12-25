@@ -9,6 +9,7 @@ import { Contact } from '../components/Contact';
 import { MillenniumDBCase } from '../components/cases/MillenniumDBCase';
 import { PrecisionTimeCase } from '../components/cases/PrecisionTimeCase';
 import { EdgeMetalCase } from '../components/cases/EdgeMetalCase';
+import { UnifiedPortalCase } from '../components/cases/UnifiedPortalCase';
 
 interface CaseStudyPageProps {
   entry: CaseStudyEntry;
@@ -196,6 +197,8 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
           <PrecisionTimeCase />
         ) : item.id === 'equinix-edge-metal' ? (
           <EdgeMetalCase />
+        ) : item.id === 'equinix-unified-edge-portal' ? (
+          <UnifiedPortalCase />
         ) : (
           <div className="case-wip">
             <header className="case-page__header case-page__header--full">

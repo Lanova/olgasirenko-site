@@ -17,32 +17,24 @@ const DEFAULT_IMAGE = `${SITE_ORIGIN}/images/portrait-about.jpg`;
 const STATIC_ROUTES: StaticRouteMeta[] = [
   {
     route: '/about',
-    title: 'About · Olga Sirenko · Product Design Leader (Seattle, PNW)',
+    title: 'About · Olga Sirenko · Principal Product Designer (Seattle–Portland)',
     description:
-      'Principal Product Designer & Design Leader in Seattle–Portland (PNW) with a Computer Programming degree and 12+ yrs in enterprise SaaS, AI architecture & DesignOps.',
+      'Principal Product Designer & Systems Architect in Seattle & Portland with a Computer Programming degree and 12+ yrs in complex portals, enterprise SaaS & AI.',
     ogType: 'profile',
   },
   {
     route: '/advisory',
-    title: 'AI UX Advisory & 48-Hour Audit · Olga Sirenko',
+    title: 'Enterprise Portal & AI UX Advisory · Olga Sirenko (Seattle–Portland)',
     description:
-      '48-hour asynchronous AI UX architecture audits ($1,500 flat) and fractional product design leadership in Seattle, PNW & globally for SaaS and AI teams.',
+      '48-hour asynchronous enterprise portal & AI UX architecture audits ($1,500 flat) and fractional principal design leadership in Seattle, Portland & remotely.',
     ogType: 'website',
   },
   {
     route: '/writing',
-    title: 'Writing on Agentic UX & AI Systems · Olga Sirenko',
+    title: 'Writing on Enterprise Portals & Agentic UX · Olga Sirenko',
     description:
-      'Technical essays by Principal Product Designer Olga Sirenko on agentic UX, non-deterministic state design, dual-audience UI, and enterprise SaaS.',
+      'Technical essays by Principal Product Designer Olga Sirenko on enterprise portal architecture, agentic UX, dual-audience UI & non-deterministic states.',
     ogType: 'website',
-  },
-  {
-    route: '/work/equinix/equinix-millenniumdb',
-    title: 'MillenniumDB Distributed Edge Database · Equinix · Olga Sirenko',
-    description:
-      '0-to-1 geography-first edge database console, stepwise prefilled cloud connection flow, interactive console IA, Equinix UI style guide & CSS, marketing site, and Beta brand.',
-    ogType: 'article',
-    image: `${SITE_ORIGIN}/images/case/equinix-millenniumdb.webp`,
   },
   {
     route: '/work/vividly/vividly-hub-ai-agents',
@@ -80,7 +72,7 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
     route: '/work/quantum-metric/admin-space-auto-pii',
     title: 'Admin Space: Automated PII Governance · Quantum Metric · Olga Sirenko',
     description:
-      'Multi-platform AI privacy and SDK capture governance across Web, iOS, and Android delivering >91% faster setup (3 hrs to 15 min) and $550K+ in CSE time savings.',
+      'Multi-platform AI privacy and SDK capture governance portal across Web, iOS, and Android delivering >91% faster setup (3 hrs to 15 min) and $550K+ in CSE time savings.',
     ogType: 'article',
     image: `${SITE_ORIGIN}/images/case/qm-ai-privacy-hq.webp`,
   },
@@ -93,28 +85,36 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
     image: `${SITE_ORIGIN}/images/case/qm-heatmaps-studio-hq.webp`,
   },
   {
-    route: '/work/equinix/equinix-unified-edge-portal',
-    title: 'Unified Edge Services Portal · Equinix · Olga Sirenko',
+    route: '/work/equinix/equinix-precision-time',
+    title: 'Equinix Precision Time Portal | Enterprise UX Case Study | Olga Sirenko',
     description:
-      'Consolidated Equinix cloud and edge infrastructure products into one unified developer portal with shared navigation, permissions, and UI patterns.',
+      "Turned a single status page into Equinix's 7-area self-service Precision Time portal (nanosecond dashboards, device tables, D3 map, wizard), launched publicly in 2021.",
     ogType: 'article',
-    image: `${SITE_ORIGIN}/images/case/equinix-edge-portal.webp`,
+    image: `${SITE_ORIGIN}/images/case/equinix-precision-time.webp`,
   },
   {
     route: '/work/equinix/equinix-edge-metal',
-    title: 'Equinix Edge Metal Bare Metal Prototype | UX Case Study | Olga Sirenko',
+    title: 'Equinix Edge Metal Bare-Metal Console | UX Case Study | Olga Sirenko',
     description:
-      "How a 3-week interactive prototype made a complex bare metal service feel simple and got Equinix's Edge Metal project funded.",
+      "How a 3-week clickable bare-metal cloud prototype organized into progressive Levels 0–2 won executive funding and set Equinix's shared Edge shell patterns.",
     ogType: 'article',
     image: `${SITE_ORIGIN}/images/case/equinix-edge-metal-combo3.webp`,
   },
   {
-    route: '/work/equinix/equinix-precision-time',
-    title: 'Equinix Precision Time Portal | UX Case Study | Olga Sirenko',
+    route: '/work/equinix/equinix-unified-edge-portal',
+    title: 'Equinix Unified Edge Services Portal | UX Case Study | Olga Sirenko',
     description:
-      "How I turned a single status page into Equinix's self-service Precision Time portal: dashboards, device management and setup, launched in 2021.",
+      'Unified four Equinix cloud services into one account-first developer portal with dark navigation (85% A/B satisfaction), unified onboarding, and Tenant vs. Project Billing.',
     ogType: 'article',
-    image: `${SITE_ORIGIN}/images/case/equinix-precision-time.webp`,
+    image: `${SITE_ORIGIN}/images/case/equinix-edge-portal.webp`,
+  },
+  {
+    route: '/work/equinix/equinix-millenniumdb',
+    title: 'MillenniumDB Distributed Edge Database | UX Case Study | Olga Sirenko',
+    description:
+      '0-to-1 geography-first edge database console, Create Universe wizard, stepwise prefilled cloud connection flow, CSS style guide, marketing site, trial flow, and Beta brand.',
+    ogType: 'article',
+    image: `${SITE_ORIGIN}/images/case/equinix-millenniumdb.webp`,
   },
   {
     route: '/writing/death-of-hierarchical-navigation',

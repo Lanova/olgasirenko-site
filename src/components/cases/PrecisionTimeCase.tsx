@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { hrefFor } from '../../hooks/useRoute';
+import { PrecisionTimeStates } from './PrecisionTimeStates';
+import { CaseExecutiveSummary } from './CaseExecutiveSummary';
 
 const LIVE_PRODUCT_URL =
   'https://www.equinix.com/resources/data-sheets/equinix-precision-time';
@@ -165,14 +167,13 @@ export const PrecisionTimeCase: React.FC = () => {
           </a>
         </p>
 
-        <dl className="mdb-brief">
-          {BRIEF_ITEMS.map((row) => (
-            <div key={row.label} className="mdb-brief__row">
-              <dt>{row.label}</dt>
-              <dd>{row.text}</dd>
-            </div>
-          ))}
-        </dl>
+        <CaseExecutiveSummary
+          outcome="Expanded 1 status page into a 7-area self-service portal; launched publicly in March 2021."
+          role="Product Design Lead & UI Developer (IA, flows, HTML/CSS, JS & D3)."
+          scope="7 portal areas, responsive marketing site & shared Equinix Edge shell."
+          lever="Treat time as something customers must verify, not just receive — every page answers “is my time correct, and where isn’t it?”"
+          fullBrief={BRIEF_ITEMS}
+        />
       </header>
 
       {/* Hero: Layered Dashboard, Setup, and Availability Map Composite */}
@@ -303,6 +304,9 @@ export const PrecisionTimeCase: React.FC = () => {
             <strong>Manage Devices sequence.</strong> Searchable fleet table with multi-select, explicit count confirmation before deletion, and one-click row expansion into Today and 24H Ago offset statistics (click to inspect full resolution).
           </figcaption>
         </figure>
+
+        {/* Interactive Subscription & Lifecycle States Explorer */}
+        <PrecisionTimeStates />
       </section>
 
       {/* One shell across the Edge services */}

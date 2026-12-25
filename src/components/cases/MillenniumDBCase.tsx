@@ -3,6 +3,9 @@ import { createPortal } from 'react-dom';
 import { MillenniumScrollReveal } from './MillenniumScrollReveal';
 import { MillenniumArchitectureDiagram } from './MillenniumArchitectureDiagram';
 import { MillenniumStyleGuide } from './MillenniumStyleGuide';
+import { MillenniumConsoleStates } from './MillenniumConsoleStates';
+import { MillenniumCreateUniverse } from './MillenniumCreateUniverse';
+import { CaseExecutiveSummary } from './CaseExecutiveSummary';
 
 const BRIEF_ITEMS = [
   {
@@ -90,7 +93,7 @@ const TOOLS = [
     name: 'Moqups',
     role: 'User flow, low-fi wireframes',
     logos: [
-      { src: '/images/case/millenniumdb/tools/moqups.png', alt: 'Moqups logo' },
+      { src: '/images/case/millenniumdb/tools/moqups.svg', alt: 'Moqups logo' },
     ],
   },
   {
@@ -147,14 +150,13 @@ export const MillenniumDBCase: React.FC = () => {
           Making a brand-new edge database legible: designing setup around where data lives.
         </p>
 
-        <dl className="mdb-brief">
-          {BRIEF_ITEMS.map((row) => (
-            <div key={row.label} className="mdb-brief__row">
-              <dt>{row.label}</dt>
-              <dd>{row.text}</dd>
-            </div>
-          ))}
-        </dl>
+        <CaseExecutiveSummary
+          outcome="Shipped MillenniumDB Beta console, cloud-connection flow, marketing site, trial flow & brand."
+          role="Product Design Lead (IA, prototypes, UI system & CSS, marketing site & brand)."
+          scope="Map-first console, prefilled connection wizard, CSS design system & responsive Beta launch."
+          lever="Geography became the interface — where data lives was the first thing customers saw and chose, not a field buried in a form."
+          fullBrief={BRIEF_ITEMS}
+        />
       </header>
 
       {/* Hero: Map-First Dashboard with Sketch -> Low-Fi -> High-Fi Scroll Wipe */}
@@ -225,6 +227,9 @@ export const MillenniumDBCase: React.FC = () => {
             <strong>Stepwise connection flow.</strong> Grouped by decision (ECX Config → Router Config → Preview → Submitted) with known network values prefilled so customers confirm rather than retype.
           </figcaption>
         </figure>
+
+        {/* Interactive 3-step Create Universe wizard */}
+        <MillenniumCreateUniverse />
       </section>
 
       {/* Key decisions and trade-offs */}
@@ -239,6 +244,8 @@ export const MillenniumDBCase: React.FC = () => {
             </p>
           ))}
         </div>
+
+        <MillenniumConsoleStates onZoom={(item) => setLightbox(item)} />
       </section>
 
       {/* The system and the brand */}
@@ -294,28 +301,105 @@ export const MillenniumDBCase: React.FC = () => {
           </div>
 
           <figure className="mdb-brand-card">
-            <button
-              type="button"
-              className="mdb-brand-site-btn"
-              onClick={() =>
-                setLightbox({
-                  src: '/images/case/millenniumdb/product-page.webp',
-                  alt: 'MillenniumDB responsive marketing site across desktop and mobile highlighting the 21-day free trial and core capabilities.',
-                  caption:
-                    'Responsive marketing site designed across desktop, tablet, and mobile with progressive 21-day free trial calls to action.',
-                })
-              }
-              aria-label="Zoom responsive marketing site"
-            >
-              <img
-                src="/images/case/millenniumdb/product-page.webp"
-                alt="MillenniumDB responsive marketing site across desktop and mobile highlighting the 21-day free trial and core capabilities."
-                className="mdb-site-img"
-                referrerPolicy="no-referrer"
-              />
-            </button>
+            <div className="em-console-frame">
+              <div className="em-chrome">
+                <div className="em-chrome__dots" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </div>
+                <div className="em-chrome__url">
+                  <span>edge.equinix.com/products/millenniumdb</span>
+                </div>
+                <span className="em-chrome__hint">Click to view full page</span>
+              </div>
+              <button
+                type="button"
+                className="ep-page-preview-btn"
+                onClick={() =>
+                  setLightbox({
+                    src: '/assets/aistudio/Product_Page_-_MDB_64ee8d82.png',
+                    alt: 'Project MillenniumDB Beta desktop product landing page featuring the hero banner, Get Started in 3 Easy Steps, 21-day Free Trial card, and Why Choose Us feature grid.',
+                    caption:
+                      'Project MillenniumDB Beta product page pairing a 3-step onboarding summary, a 21-day free trial offer, and core distributed database capabilities.',
+                  })
+                }
+                aria-label="Inspect full MillenniumDB product landing page"
+              >
+                <img
+                  src="/assets/aistudio/Product_Page_-_MDB_64ee8d82.png"
+                  alt="Project MillenniumDB Beta desktop product landing page featuring the hero banner, Get Started in 3 Easy Steps, 21-day Free Trial card, and Why Choose Us feature grid."
+                  className="ep-page-preview-img"
+                  referrerPolicy="no-referrer"
+                />
+                <span className="ep-page-preview-fade" aria-hidden="true">
+                  <span>Inspect full landing page ↗</span>
+                </span>
+              </button>
+            </div>
             <figcaption className="mdb-caption">
-              <strong>Responsive marketing site.</strong> Desktop, tablet, and mobile layouts with progressive 21-day free trial calls to action (click to inspect full resolution).
+              <strong>Product landing page.</strong> Introduces MillenniumDB Beta in three steps alongside a 21-day free trial and core capabilities grid (click to scroll the full page).
+            </figcaption>
+          </figure>
+
+          {/* 3-step self-serve free trial sign-up flow */}
+          <figure className="mdb-brand-card">
+            <div className="mdb-trial-strip">
+              {[
+                {
+                  step: '01',
+                  label: 'Email capture',
+                  src: '/assets/aistudio/Trial_-_Email_3_47f04301.png',
+                  alt: 'MillenniumDB free trial email entry screen with monochrome architectural photography and Equinix red circle overlay.',
+                  caption:
+                    'Step 1 — Email capture: single-field entry right after clicking Start Free Trial on the product page, paired with Equinix monochrome architecture and red geometric framing.',
+                },
+                {
+                  step: '02',
+                  label: 'Edge Services sign-in',
+                  src: '/assets/aistudio/Trial_-_Sign_in_2_3038aad8.png',
+                  alt: 'Sign in to Edge Services screen for existing Equinix accounts continuing into the MillenniumDB trial.',
+                  caption:
+                    'Step 2 — Identity check: returning Edge Services users sign in directly without re-entering company or billing details.',
+                },
+                {
+                  step: '03',
+                  label: 'Order confirmation',
+                  src: '/assets/aistudio/Trial_-_Success_3_8e0e75dd.png',
+                  alt: 'MillenniumDB free trial order confirmation screen explaining up-to-one-hour account provisioning and welcome email instructions.',
+                  caption:
+                    'Step 3 — Async provisioning handoff: confirms the free trial order, sets realistic timing (up to an hour), and links straight to active subscriptions.',
+                },
+              ].map((item) => (
+                <div key={item.step} className="mdb-trial-card">
+                  <div className="mdb-trial-card__head">
+                    <span className="mdb-trial-card__step">{item.step}</span>
+                    <span className="mdb-trial-card__label">{item.label}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="mdb-trial-card__btn"
+                    onClick={() =>
+                      setLightbox({
+                        src: item.src,
+                        alt: item.alt,
+                        caption: item.caption,
+                      })
+                    }
+                    aria-label={`Inspect trial flow step ${item.step}: ${item.label}`}
+                  >
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      className="mdb-trial-card__img"
+                      referrerPolicy="no-referrer"
+                    />
+                  </button>
+                </div>
+              ))}
+            </div>
+            <figcaption className="mdb-caption">
+              <strong>Self-serve trial sign-up flow.</strong> Extends the product page’s monochrome architectural art direction across email capture, Edge Services sign-in, and async provisioning confirmation (click any step to inspect).
             </figcaption>
           </figure>
         </div>
