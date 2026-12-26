@@ -71,18 +71,18 @@ export const WORK_GROUPS: WorkCompanyGroup[] = [
         id: 'vividly-hub-ai-agents',
         title: 'Vividly Hub AI Agent',
         summary:
-          'Replaced a static reporting overview with a 6-phase modular hub (27 tiles, 5 personal tabs) and an embedded AI agent that computes answers from a shared metric catalog and previews changes before applying them.',
-        highlights: ['Human-in-the-Loop AI', '6-Phase Rollout'],
+          'Replaced Vividly’s static Looker Overview with a 6-phase modular hub (27 standard tiles, custom metric/chart/table builders, 5 personal tabs, org library) and an embedded AI agent that computes answers from a shared metric catalog and previews every change before applying.',
+        highlights: ['Human-in-the-Loop AI', '6-Phase Rollout', 'Claude Design Specs'],
         locked: true,
         image: {
           src: '/images/case/vividly-hub-ai-agent-hq.webp',
           alt: 'Vividly Hub AI Agent workspace: personalized Hello, Dana prompt bar, My overview AI summary with high-priority exceptions (Walmart trade spend over plan, Kroger deductions, Target BOGO), KPI metric cards, and the Vividly Assistant side panel recommending a $340K dispute with plan-vs-actual chart and one-click confirmation.',
         },
         brief: {
-          role: 'Lead Product Designer directing core workspace architecture, AI agent interaction patterns, and the product design team.',
-          challenge: 'CPG operators relied on static reporting dashboards that forced manual cross-checking across spend, deductions, and retail forecasts before spotting high-value exceptions.',
-          approach: 'Architected a 6-phase modular hub (27 configurable tiles, 5 personal tabs) with an embedded human-in-the-loop AI assistant backed by a shared metric catalog—surfacing prioritized spend exceptions, reasoning trails, and action previews before any change executes.',
-          impact: 'Unified exception triage, recovery recommendations, and executive KPIs inside one workspace while keeping human verification gates intact for high-stakes financial actions.',
+          role: 'Lead Product Designer owning vision, quantitative & qualitative client research, the six-phase rollout, every Claude Design prototype & spec, and success measurement.',
+          challenge: 'The legacy Overview was a fixed Looker embed (~10 tiles) identical for every role with no definitions, drill-downs, or customization—driving ~50 workarounds across ~40 customers and pushing analysis into Excel and Power BI.',
+          approach: 'Changed the unit of design from a page to a tile on Prism (MUI v6 / Material 3) across six shippable phases: container-query shell, 27 tiles, HITL Vividly Agent backed by a shared metric catalog, custom builders, personal tabs, and copy-on-add org sharing.',
+          impact: 'Phases 1–3 are in implementation with automated PR-preview QA and Mixpanel, FullStory, and Stonly switch-back telemetry; Phases 4–6 are fully designed and specified for sequential delivery.',
         },
       },
       {

@@ -10,6 +10,9 @@ import { MillenniumDBCase } from '../components/cases/MillenniumDBCase';
 import { PrecisionTimeCase } from '../components/cases/PrecisionTimeCase';
 import { EdgeMetalCase } from '../components/cases/EdgeMetalCase';
 import { UnifiedPortalCase } from '../components/cases/UnifiedPortalCase';
+import { VividlyHubCase } from '../components/cases/VividlyHubCase';
+import { VividlyUploadsCase } from '../components/cases/VividlyUploadsCase';
+import { VividlyPromotionsCase } from '../components/cases/VividlyPromotionsCase';
 
 interface CaseStudyPageProps {
   entry: CaseStudyEntry;
@@ -199,6 +202,12 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
           <EdgeMetalCase />
         ) : item.id === 'equinix-unified-edge-portal' ? (
           <UnifiedPortalCase />
+        ) : item.id === 'vividly-hub-ai-agents' ? (
+          <VividlyHubCase />
+        ) : item.id === 'bulk-data-ingestion-diff-engine' ? (
+          <VividlyUploadsCase />
+        ) : item.id === 'promotion-lifecycle-consolidation' ? (
+          <VividlyPromotionsCase />
         ) : (
           <div className="case-wip">
             <header className="case-page__header case-page__header--full">
