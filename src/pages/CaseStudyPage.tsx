@@ -13,6 +13,9 @@ import { UnifiedPortalCase } from '../components/cases/UnifiedPortalCase';
 import { VividlyHubCase } from '../components/cases/VividlyHubCase';
 import { VividlyUploadsCase } from '../components/cases/VividlyUploadsCase';
 import { VividlyPromotionsCase } from '../components/cases/VividlyPromotionsCase';
+import { FelixAICase } from '../components/cases/FelixAICase';
+import { AdminPrivacyCase } from '../components/cases/AdminPrivacyCase';
+import { InteractionsVisibleCase } from '../components/cases/InteractionsVisibleCase';
 
 interface CaseStudyPageProps {
   entry: CaseStudyEntry;
@@ -208,6 +211,12 @@ export const CaseStudyPage: React.FC<CaseStudyPageProps> = ({ entry }) => {
           <VividlyUploadsCase />
         ) : item.id === 'promotion-lifecycle-consolidation' ? (
           <VividlyPromotionsCase />
+        ) : item.id === 'unified-genai-digital-analyst' ? (
+          <FelixAICase entry={entry} />
+        ) : item.id === 'admin-space-auto-pii' ? (
+          <AdminPrivacyCase entry={entry} />
+        ) : item.id === 'interactions-and-visible' ? (
+          <InteractionsVisibleCase entry={entry} />
         ) : (
           <div className="case-wip">
             <header className="case-page__header case-page__header--full">

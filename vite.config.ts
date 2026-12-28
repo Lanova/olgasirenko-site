@@ -62,25 +62,25 @@ const STATIC_ROUTES: StaticRouteMeta[] = [
   },
   {
     route: '/work/quantum-metric/unified-genai-digital-analyst',
-    title: 'Unified Gen AI Digital Analyst (Felix AI) · Quantum Metric · Olga Sirenko',
+    title: 'Felix AI Gen AI Analyst | Quantum Metric UX Case Study | Olga Sirenko',
     description:
-      'Cross-platform generative AI digital analyst achieving 80% faster root-cause analysis (<7 min vs. 37 min), 98% user testing success, and +40% AI feature opt-in.',
+      'How reframing an AI placement brief into a connected-insights agent cut root-cause analysis from 37 minutes to under 7 at Quantum Metric.',
     ogType: 'article',
     image: `${SITE_ORIGIN}/images/case/qm-felix-ai-hq.webp`,
   },
   {
     route: '/work/quantum-metric/admin-space-auto-pii',
-    title: 'Admin Space: Automated PII Governance · Quantum Metric · Olga Sirenko',
+    title: 'AI Privacy & Data Capture Setup | Quantum Metric UX Case Study | Olga Sirenko',
     description:
-      'Multi-platform AI privacy and SDK capture governance portal across Web, iOS, and Android delivering >91% faster setup (3 hrs to 15 min) and $550K+ in CSE time savings.',
+      'How redesigning privacy and data-capture setup for customers, not engineers, cut setup from 3 hours to 15 minutes across web, iOS and Android.',
     ogType: 'article',
     image: `${SITE_ORIGIN}/images/case/qm-ai-privacy-hq.webp`,
   },
   {
     route: '/work/quantum-metric/interactions-and-visible',
-    title: 'Interactions & Visible Behavioral Analytics · Quantum Metric · Olga Sirenko',
+    title: 'Interaction Heatmaps & Visible Redesign | Quantum Metric UX Case Study | Olga Sirenko',
     description:
-      'Redesigned real-time browser overlays (Visible), heatmaps, A/B comparison, impression confidence histograms, and 3-tier progressive disclosure with AI-suggested zones.',
+      'How progressive disclosure and AI-suggested zones turned an overwhelming analytics tool into one-click analysis at Quantum Metric.',
     ogType: 'article',
     image: `${SITE_ORIGIN}/images/case/qm-heatmaps-studio-hq.webp`,
   },

@@ -3,74 +3,6 @@ import { createPortal } from 'react-dom';
 import { CaseExecutiveSummary, type BriefRow } from './CaseExecutiveSummary';
 import { VividlyPromotionsPrototype } from './VividlyPromotionsPrototype';
 
-type ReelFrameId =
-  | 'list'
-  | 'tooltip'
-  | 'need-me'
-  | 'bulk'
-  | 'drawer'
-  | 'columns'
-  | 'calendar';
-
-interface ReelFrame {
-  id: ReelFrameId;
-  code: string;
-  label: string;
-  caption: string;
-}
-
-const REEL_FRAMES: ReelFrame[] = [
-  {
-    id: 'list',
-    code: '01',
-    label: 'List — default',
-    caption:
-      'One Promotions workspace with status as a filter chip, inline tier progress on every submitted row, and Need my approval (56) pinned in the Status column.',
-  },
-  {
-    id: 'tooltip',
-    code: '02',
-    label: 'Multi-tier approval tooltip',
-    caption:
-      'Hovering Tier 1 of 3 explains every tier and the exact rule that triggered it (Trade rate %, Spend rate, Duration) without opening the promotion.',
-  },
-  {
-    id: 'need-me',
-    code: '03',
-    label: 'Need my approval — one tap',
-    caption:
-      'Tapping Need my approval narrows 223 promotions down to the 56 waiting specifically on your tier—cutting queue lookup from 3 clicks to 1.',
-  },
-  {
-    id: 'bulk',
-    code: '04',
-    label: 'Mixed selection & one-step guardrail',
-    caption:
-      'Selecting mixed rows swaps the filter bar for exact impact counts (Approve 2, Submit 1, More, Tag). Invalid transitions stay visible with a clear one-step rule explanation.',
-  },
-  {
-    id: 'drawer',
-    code: '05',
-    label: 'Approval chain drawer',
-    caption:
-      'Decide in place without losing your scroll position: General, Lines, Analytics, Attachments, and the Approval chain tab with Approve/Decline only on your pending tier.',
-  },
-  {
-    id: 'columns',
-    code: '06',
-    label: 'Columns view',
-    caption:
-      'Five active workflow stages (Pending, Submitted, Approved, Running, Completed) with per-card approval tags and segmented tier progress bars.',
-  },
-  {
-    id: 'calendar',
-    code: '07',
-    label: 'Calendar view',
-    caption:
-      'Customer timeline view over the same dataset with live committed spend KPIs, Need my approval toggle, and status color coding.',
-  },
-];
-
 type CompareTab = 'where' | 'finding';
 
 const FULL_BRIEF: BriefRow[] = [
@@ -264,601 +196,6 @@ const STACK_TOOLS = [
   },
 ];
 
-interface WalkthroughReelProps {
-  onZoomCalendar: () => void;
-}
-
-const PromotionsWalkthroughReel: React.FC<WalkthroughReelProps> = ({
-  onZoomCalendar,
-}) => {
-  const [frameIndex, setFrameIndex] = useState<number>(0);
-  const [playing, setPlaying] = useState<boolean>(true);
-
-  useEffect(() => {
-    if (!playing) return;
-    const timer = window.setInterval(() => {
-      setFrameIndex((prev) => (prev + 1) % REEL_FRAMES.length);
-    }, 3400);
-    return () => window.clearInterval(timer);
-  }, [playing]);
-
-  const active = REEL_FRAMES[frameIndex];
-
-  const handleSelectFrame = (idx: number) => {
-    setFrameIndex(idx);
-    setPlaying(false);
-  };
-
-  return (
-    <figure
-      className="vp-reel"
-      aria-label="Animated product walkthrough of the unified Promotions workspace"
-    >
-      <div className="vp-reel__stage">
-        {/* Shared Prism App Shell Chrome */}
-        {active.id !== 'calendar' ? (
-          <div className="vp-app-mock">
-            {/* Top Bar */}
-            <div className="vp-app-top">
-              <div className="vp-app-top__left">
-                <span className="vp-app-burger" aria-hidden="true">
-                  ☰
-                </span>
-                <span className="vup-brand-bars" aria-hidden="true">
-                  <i style={{ background: '#F59E0B' }} />
-                  <i style={{ background: '#EF4444' }} />
-                  <i style={{ background: '#14B8A6' }} />
-                  <i style={{ background: '#3B82F6' }} />
-                  <i style={{ background: '#6366F1' }} />
-                </span>
-                <span className="vp-app-org">Solstice Foods — North America ▾</span>
-              </div>
-              <div className="vp-app-top__right" aria-hidden="true">
-                <span className="vp-app-help">?</span>
-                <span className="vp-app-avatar">D</span>
-              </div>
-            </div>
-            <div className="vup-accent-line" aria-hidden="true" />
-
-            <div className="vp-app-body">
-              {/* Left Dark Rail */}
-              <aside className="vp-app-rail" aria-hidden="true">
-                <span className="vp-rail-item">Overview</span>
-                <span className="vp-rail-item">Business</span>
-                <span className="vp-rail-item is-active">Promotions</span>
-                <span className="vp-rail-item">Manage</span>
-                <span className="vp-rail-item">Insights</span>
-              </aside>
-
-              {/* Main Workspace Content */}
-              <div className="vp-app-main">
-                {/* Page Header Row */}
-                <div className="vp-app-head">
-                  <div className="vp-app-head__left">
-                    <strong className="vp-app-title">Promotions</strong>
-                    <span className="vp-app-select">
-                      View: <b>{active.id === 'columns' ? 'Columns' : 'List'} ▾</b>
-                    </span>
-                  </div>
-                  <div className="vp-app-head__right">
-                    <span className="vp-app-btn-primary">+ Add</span>
-                    <span className="vp-app-btn-text">↑ Upload</span>
-                    <span className="vp-app-btn-text">↓ Download</span>
-                  </div>
-                </div>
-
-                {/* Filter / Contextual Bulk Bar */}
-                {active.id === 'bulk' ? (
-                  <div className="vp-app-bulkbar">
-                    <span className="vp-app-bulkbar__sel vh-tabular">
-                      ☑ <strong>3 selected</strong> ·{' '}
-                      <span className="vp-teal-link">Select all 223 promotions</span>
-                    </span>
-                    <div className="vp-app-bulkbar__acts">
-                      <span className="vp-app-bulk-btn is-primary">Approve 2</span>
-                      <span className="vp-app-bulk-btn">Submit 1</span>
-                      <span className="vp-app-bulk-btn is-open">More ▾</span>
-                      <span className="vp-app-bulk-btn">Tag</span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="vp-app-filters">
-                    <span className="vp-app-search">⌕ Search</span>
-                    <span className="vp-app-filter-btn">Filter</span>
-                    <span
-                      className={`vp-app-chip${
-                        active.id === 'need-me' ? ' is-selected' : ''
-                      }`}
-                    >
-                      Status{active.id === 'need-me' ? ': Submitted' : ''} ▾ ×
-                    </span>
-                    <span className="vp-app-chip">Customer ▾ ×</span>
-                    <span className="vp-app-chip">Product Group ▾ ×</span>
-                    <span className="vp-app-chip">Event Date ▾ ×</span>
-                    <span className="vp-app-sort">Sort by: Start Date ▾</span>
-                  </div>
-                )}
-
-                {/* Frame-specific Content Surface */}
-                {active.id === 'columns' ? (
-                  <div className="vp-reel-cols">
-                    {[
-                      {
-                        title: 'PENDING',
-                        count: 58,
-                        tone: 'is-pending',
-                        cards: [
-                          {
-                            name: 'Q1 Endcap Reset — Kroger',
-                            meta: 'Kroger · $14,000',
-                            tag: '',
-                            tiers: '',
-                          },
-                          {
-                            name: 'Q1 Rollback Support — Meijer',
-                            meta: 'Meijer · $187,480',
-                            tag: '',
-                            tiers: '',
-                          },
-                        ],
-                      },
-                      {
-                        title: 'SUBMITTED',
-                        count: 110,
-                        need: 56,
-                        tone: 'is-submitted',
-                        cards: [
-                          {
-                            name: 'Q1 Seasonal Feature — Ahold Stop & Shop',
-                            meta: 'Ahold · $188,740',
-                            tag: 'Needs your approval',
-                            tiers: 'Tier 2 of 3',
-                            amber: true,
-                          },
-                          {
-                            name: 'Q3 Everyday Value — Whole Foods',
-                            meta: 'Whole Foods · $101,370',
-                            tag: 'Awaiting next tier',
-                            tiers: 'Tier 2 of 3',
-                            amber: false,
-                          },
-                        ],
-                      },
-                      {
-                        title: 'APPROVED',
-                        count: 2,
-                        tone: 'is-approved',
-                        cards: [
-                          {
-                            name: 'Q3 Basket Builder — Kroger',
-                            meta: 'Kroger · $73,000',
-                            tag: '',
-                            tiers: '',
-                          },
-                        ],
-                      },
-                      {
-                        title: 'RUNNING',
-                        count: 27,
-                        tone: 'is-running',
-                        cards: [
-                          {
-                            name: 'Q2 Seasonal Feature — Costco',
-                            meta: 'Costco · $83,000',
-                            tag: '',
-                            tiers: '',
-                          },
-                        ],
-                      },
-                      {
-                        title: 'COMPLETED',
-                        count: 26,
-                        tone: 'is-completed',
-                        cards: [
-                          {
-                            name: 'Q1 Club Pack — Publix',
-                            meta: 'Publix · $133,000',
-                            tag: '',
-                            tiers: '',
-                          },
-                        ],
-                      },
-                    ].map((col) => (
-                      <div key={col.title} className={`vp-reel-col ${col.tone}`}>
-                        <div className="vp-reel-col__head">
-                          <span className="vh-tabular">
-                            {col.title} <b>{col.count}</b>
-                          </span>
-                          {col.need && (
-                            <span className="vp-reel-col__need vh-tabular">
-                              Need my approval {col.need}
-                            </span>
-                          )}
-                        </div>
-                        <div className="vp-reel-col__body">
-                          {col.cards.map((c) => {
-                            const isAmber = 'amber' in c && Boolean(c.amber);
-                            return (
-                            <div
-                              key={c.name}
-                              className={`vp-reel-card${isAmber ? ' is-need' : ''}`}
-                            >
-                              <strong className="vp-reel-card__name">{c.name}</strong>
-                              <span className="vp-reel-card__meta vh-tabular">
-                                {c.meta}
-                              </span>
-                              {c.tag && (
-                                <span
-                                  className={`vp-reel-card__tag${
-                                    isAmber ? ' is-amber' : ''
-                                  }`}
-                                >
-                                  {c.tag}
-                                </span>
-                              )}
-                              {c.tiers && (
-                                <span className="vp-reel-card__tier vh-tabular">
-                                  ••• {c.tiers}
-                                </span>
-                              )}
-                            </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="vp-reel-table-zone">
-                    <table className="vp-reel-table">
-                      <thead>
-                        <tr>
-                          <th style={{ width: '28px' }} aria-label="Select" />
-                          <th>Promotion</th>
-                          <th>Customer</th>
-                          <th>
-                            <span className="vp-th-status">
-                              Status{' '}
-                              <span
-                                className={`vp-need-pill vh-tabular${
-                                  active.id === 'need-me' ? ' is-active' : ''
-                                }`}
-                              >
-                                ⏱ Need my approval <b>56</b>
-                              </span>
-                            </span>
-                          </th>
-                          <th>Duration</th>
-                          <th className="vp-num">Expected Spend</th>
-                          <th className="vp-num">Trade Rate</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {[
-                          {
-                            checked: active.id === 'bulk',
-                            name: 'Q1 Endcap Reset — Kroger',
-                            customer: 'Kroger',
-                            status: 'Pending',
-                            tier: '',
-                            dots: 0,
-                            dates: 'Jan 1 – Mar 10, 2025',
-                            spend: '$14,000',
-                            rate: '34.5%',
-                            needMe: false,
-                          },
-                          {
-                            checked: active.id === 'bulk',
-                            highlight: active.id === 'tooltip' || active.id === 'drawer',
-                            name: 'Q1 Seasonal Feature — Ahold Stop & Shop',
-                            customer: 'Ahold Stop & Shop',
-                            status: 'Submitted',
-                            tier: 'Tier 1 of 3',
-                            dots: 1,
-                            dates: 'Jan 1 – Mar 12, 2025',
-                            spend: '$188,740',
-                            rate: '27.0%',
-                            needMe: true,
-                          },
-                          {
-                            checked: false,
-                            name: 'Q1 Rollback Support — Meijer',
-                            customer: 'Meijer',
-                            status: 'Pending',
-                            tier: '',
-                            dots: 0,
-                            dates: 'Jan 1 – Mar 14, 2025',
-                            spend: '$187,480',
-                            rate: '25.6%',
-                            needMe: false,
-                          },
-                          {
-                            checked: active.id === 'bulk',
-                            name: 'Q3 Everyday Value — Whole Foods',
-                            customer: 'Whole Foods',
-                            status: 'Submitted',
-                            tier: 'Tier 2 of 3',
-                            dots: 2,
-                            dates: 'Jan 11 – Mar 20, 2025',
-                            spend: '$101,370',
-                            rate: '27.8%',
-                            needMe: true,
-                          },
-                          {
-                            checked: false,
-                            name: 'Q3 Aisle Takeover — Kroger',
-                            customer: 'Kroger',
-                            status: 'Submitted',
-                            tier: 'Tier 2 of 3',
-                            dots: 2,
-                            dates: 'Jan 11 – Mar 24, 2025',
-                            spend: '$98,850',
-                            rate: '25.0%',
-                            needMe: true,
-                          },
-                        ]
-                          .filter((r) => active.id !== 'need-me' || r.needMe)
-                          .map((row) => (
-                            <tr
-                              key={row.name}
-                              className={`${row.checked ? 'is-checked' : ''}${
-                                row.highlight ? ' is-highlight' : ''
-                              }`}
-                            >
-                              <td>
-                                <span
-                                  className={`vp-check-box${
-                                    row.checked ? ' is-on' : ''
-                                  }`}
-                                  aria-hidden="true"
-                                >
-                                  {row.checked ? '✓' : ''}
-                                </span>
-                              </td>
-                              <td className="vp-promo-name">{row.name}</td>
-                              <td>{row.customer}</td>
-                              <td>
-                                <span
-                                  className={`vp-status-chip ${
-                                    row.status === 'Submitted'
-                                      ? 'is-submitted'
-                                      : 'is-pending'
-                                  }`}
-                                >
-                                  {row.status}
-                                </span>
-                                {row.tier && (
-                                  <span className="vp-tier-inline vh-tabular">
-                                    <span className="vp-dots" aria-hidden="true">
-                                      {[1, 2, 3].map((d) => (
-                                        <i
-                                          key={d}
-                                          className={
-                                            d < row.dots
-                                              ? 'is-done'
-                                              : d === row.dots
-                                                ? 'is-active'
-                                                : ''
-                                          }
-                                        />
-                                      ))}
-                                    </span>
-                                    {row.tier}
-                                  </span>
-                                )}
-                              </td>
-                              <td className="vp-muted-cell vh-tabular">{row.dates}</td>
-                              <td className="vp-num vh-tabular">{row.spend}</td>
-                              <td className="vp-num vh-tabular">{row.rate}</td>
-                            </tr>
-                          ))}
-                      </tbody>
-                    </table>
-
-                    <div className="vp-reel-table-foot vh-tabular">
-                      <span>
-                        {active.id === 'need-me' ? '1–10 of 56' : '1–10 of 223'}
-                      </span>
-                      <span>Rows per page: 10 ▾</span>
-                    </div>
-
-                    {/* Frame 02: Dark Multi-Tier Approval Hover Tooltip */}
-                    {active.id === 'tooltip' && (
-                      <div className="vp-dark-popover vp-dark-popover--tier">
-                        <div className="vp-dark-popover__kicker">
-                          MULTI-TIER APPROVAL
-                        </div>
-                        <div className="vp-dark-tier">
-                          <span className="vp-dark-num is-gold">1</span>
-                          <div>
-                            <div className="vp-dark-row">
-                              <strong>Tier 1 — Manager</strong>
-                              <span className="is-gold">Awaiting</span>
-                            </div>
-                            <p>
-                              Triggered by <b>Trade rate %</b> below <b>30%</b>
-                            </p>
-                          </div>
-                        </div>
-                        <div className="vp-dark-tier">
-                          <span className="vp-dark-num">2</span>
-                          <div>
-                            <div className="vp-dark-row">
-                              <strong>Tier 2 — Director</strong>
-                              <span>Pending</span>
-                            </div>
-                            <p>
-                              Triggered by <b>Spend rate</b> at or above <b>$20,000</b>
-                            </p>
-                          </div>
-                        </div>
-                        <div className="vp-dark-tier">
-                          <span className="vp-dark-num">3</span>
-                          <div>
-                            <div className="vp-dark-row">
-                              <strong>Tier 3 — VP</strong>
-                              <span>Pending</span>
-                            </div>
-                            <p>
-                              Triggered by <b>Duration</b> greater than <b>90 days</b>
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Frame 04: Bulk More Menu + Disabled One-Step Rule Tooltip */}
-                    {active.id === 'bulk' && (
-                      <div className="vp-bulk-popover-stack">
-                        <div className="vp-more-menu">
-                          <div className="vp-more-item">
-                            <span>Move to Pending</span>
-                            <b className="vh-tabular">2</b>
-                          </div>
-                          <div className="vp-more-item is-disabled">
-                            <span>Run</span>
-                            <b className="vh-tabular">0</b>
-                          </div>
-                          <div className="vp-more-item is-disabled">
-                            <span>Complete</span>
-                            <b className="vh-tabular">0</b>
-                          </div>
-                          <div className="vp-more-item is-danger">
-                            <span>Decline</span>
-                            <b className="vh-tabular">2</b>
-                          </div>
-                          <div className="vp-more-item is-danger">
-                            <span>Cancel</span>
-                            <b className="vh-tabular">3</b>
-                          </div>
-                        </div>
-                        <div className="vp-dark-popover vp-dark-popover--rule">
-                          <strong>Only Approved promotions can run.</strong>
-                          <p>
-                            Approve Submitted ones first. Statuses move forward one step
-                            at a time.
-                          </p>
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Frame 05: Right-Side Promotion Decision Drawer */}
-                    {active.id === 'drawer' && (
-                      <div className="vp-side-drawer">
-                        <div className="vp-side-drawer__head">
-                          <div>
-                            <span className="vp-status-chip is-submitted">
-                              Submitted
-                            </span>
-                            <strong>Q1 Seasonal Feature — Ahold Stop &amp; Shop</strong>
-                            <span className="vp-muted-cell vh-tabular">
-                              $188,740 Expected Spend · +157% Forecast Lift · 3.36× ROI
-                            </span>
-                          </div>
-                        </div>
-                        <div className="vp-side-drawer__tabs" aria-hidden="true">
-                          <span>General</span>
-                          <span>Lines (2)</span>
-                          <span>Analytics</span>
-                          <span className="is-active">Approval chain</span>
-                        </div>
-                        <div className="vp-side-drawer__tiers">
-                          <div className="vp-drawer-step is-done">
-                            <span className="vp-step-badge is-done" aria-hidden="true">✓</span>
-                            <div className="vp-drawer-step__body">
-                              <strong>Tier 1 · Manager</strong>
-                              <span className="vp-drawer-step__sub">
-                                Approved by M. Ortiz · Trade rate &lt; 30%
-                              </span>
-                            </div>
-                          </div>
-                          <div className="vp-drawer-step is-you">
-                            <span className="vp-step-badge is-you" aria-hidden="true">2</span>
-                            <div className="vp-drawer-step__body">
-                              <strong>Tier 2 · Director (You)</strong>
-                              <span className="vp-drawer-step__sub">
-                                Needs your approval · Spend ≥ $20,000
-                              </span>
-                              <div className="vp-drawer-actions">
-                                <span className="vp-drawer-cta is-primary">Approve</span>
-                                <span className="vp-drawer-cta is-secondary">Decline</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="vp-drawer-step">
-                            <span className="vp-step-badge" aria-hidden="true">3</span>
-                            <div className="vp-drawer-step__body">
-                              <strong>Tier 3 · VP</strong>
-                              <span className="vp-drawer-step__sub">
-                                Pending prior tier · Duration &gt; 90 days
-                              </span>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        ) : (
-          <button
-            type="button"
-            className="vp-reel-cal-btn"
-            onClick={onZoomCalendar}
-            aria-label="Inspect full-resolution Calendar view capture"
-          >
-            <img
-              src="/images/case/vividly-promotions-hq.webp"
-              alt="Unified Vividly Promotions Calendar view showing committed spend KPIs, Customer Gantt timeline bars, Need my approval filter, and status legend"
-              className="vp-reel-cal-img"
-              referrerPolicy="no-referrer"
-            />
-          </button>
-        )}
-      </div>
-
-      {/* GIF-style Footer Strip with Step Caption & Playback Controls */}
-      <figcaption className="vp-reel__bar">
-        <div className="vp-reel__caption">
-          <strong className="vp-reel__title vh-tabular">
-            {active.code} · {active.label}
-          </strong>
-          <span className="vp-reel__sub">{active.caption}</span>
-        </div>
-
-        <div className="vp-reel__controls">
-          <div className="vp-reel__dots" role="tablist" aria-label="Walkthrough frames">
-            {REEL_FRAMES.map((frame, idx) => (
-              <button
-                key={frame.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === frameIndex}
-                aria-label={`${frame.code} ${frame.label}`}
-                className={`vp-reel__dot${idx === frameIndex ? ' is-active' : ''}`}
-                onClick={() => handleSelectFrame(idx)}
-              >
-                <span className="vh-tabular">{frame.code}</span>
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            className="vp-reel__play"
-            onClick={() => setPlaying((p) => !p)}
-            aria-label={playing ? 'Pause walkthrough' : 'Play walkthrough'}
-          >
-            {playing ? 'Pause' : 'Play'}
-          </button>
-        </div>
-      </figcaption>
-    </figure>
-  );
-};
-
 export const VividlyPromotionsCase: React.FC = () => {
   const [compareTab, setCompareTab] = useState<CompareTab>('where');
   const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -896,20 +233,45 @@ export const VividlyPromotionsCase: React.FC = () => {
         />
       </header>
 
-      {/* 2. Opening Auto-Playing Walkthrough Reel (GIF-style preview right at the start) */}
+      {/* 2. Opening Product Walkthrough GIF */}
       <section className="mdb-section" aria-labelledby="vp-reel-heading">
         <div className="vh-section-head">
           <h2 id="vp-reel-heading" className="mdb-section-title">
             The unified workspace in motion
           </h2>
           <p className="mdb-body">
-            Watch the seven-step walkthrough—from default List view and multi-tier hover
-            rules to one-tap queue filtering, mixed bulk guardrails, the decision drawer,
-            Columns, and Calendar—or scroll down to try every control interactively.
+            End-to-end walkthrough of the redesigned Promotions workspace—from default
+            List view, multi-tier hover rules, and one-tap queue filtering to mixed bulk
+            status changes, the promotion side drawer, Columns, and Calendar.
           </p>
         </div>
 
-        <PromotionsWalkthroughReel onZoomCalendar={() => setLightboxOpen(true)} />
+        <figure className="vp-reel">
+          <button
+            type="button"
+            className="vp-reel-cal-btn"
+            onClick={() => setLightboxOpen(true)}
+            aria-label="Inspect full-resolution Promotions workspace walkthrough GIF"
+          >
+            <img
+              src="/images/case/vividly/promotions/bulk-status-change-walkthrough.gif"
+              alt="Animated walkthrough of the unified Vividly Promotions workspace covering List view, multi-tier approval tooltip, Need my approval filter, search and filter menus, bulk status changes, promotion decision drawer, Columns view, and Calendar view"
+              className="vp-reel-cal-img"
+              referrerPolicy="no-referrer"
+            />
+          </button>
+          <figcaption className="vp-reel__bar">
+            <div className="vp-reel__caption">
+              <strong className="vp-reel__title">
+                42-state walkthrough · Promotions &amp; Bulk Status Change
+              </strong>
+              <span className="vp-reel__sub">
+                Click to inspect full resolution, or scroll down to try every view and
+                approval control interactively.
+              </span>
+            </div>
+          </figcaption>
+        </figure>
       </section>
 
       {/* 3. Context & Headline Outcomes */}
@@ -1360,14 +722,14 @@ export const VividlyPromotionsCase: React.FC = () => {
         </ul>
       </section>
 
-      {/* Fullscreen Lightbox for Calendar Capture */}
+      {/* Fullscreen Lightbox for Walkthrough GIF */}
       {lightboxOpen &&
         createPortal(
           <div
             className="mdb-lightbox"
             role="dialog"
             aria-modal="true"
-            aria-label="Full-resolution Calendar view preview"
+            aria-label="Full-resolution Promotions walkthrough preview"
             onClick={() => setLightboxOpen(false)}
           >
             <div
@@ -1384,15 +746,15 @@ export const VividlyPromotionsCase: React.FC = () => {
               </button>
               <div className="mdb-lightbox__scroll">
                 <img
-                  src="/images/case/vividly-promotions-hq.webp"
-                  alt="Unified Vividly Promotions Calendar view showing committed spend KPIs, Customer Gantt timeline bars, Need my approval filter, and status legend"
+                  src="/images/case/vividly/promotions/bulk-status-change-walkthrough.gif"
+                  alt="Animated walkthrough of the unified Vividly Promotions workspace covering List view, multi-tier approval tooltip, Need my approval filter, bulk status changes, promotion decision drawer, Columns view, and Calendar view"
                   className="mdb-lightbox__img"
                   referrerPolicy="no-referrer"
                 />
               </div>
               <p className="mdb-lightbox__caption">
-                Unified Promotions Calendar view — Customer Gantt timeline, live spend
-                KPIs, and one-tap Need my approval filter.
+                42-state Promotions &amp; Bulk Status Change walkthrough — List,
+                Columns, Calendar, filters, bulk guardrails, and approval chain drawer.
               </p>
             </div>
           </div>,
