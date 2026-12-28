@@ -21292,6 +21292,24 @@ a {
   }
 }
 
+/* Interactions & Visible 3-Level Progressive Disclosure Grid */
+.iv-three-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.iv-three-grid .fx-figure {
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .iv-three-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Print ("Download PDF" on articles) ---------- */
 @media print {
   :root,
